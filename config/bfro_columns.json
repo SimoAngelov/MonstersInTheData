@@ -10,7 +10,7 @@
     },
     "classification": {
       "description": "BFRO class A/B/C",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Needed for H6 (A vs B)",
@@ -20,7 +20,7 @@
     },
     "season": {
       "description": "Season given by the witness",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Needed for H6; more reliable than the date (3.2.5)",
@@ -34,7 +34,7 @@
     },
     "state": {
       "description": "US state",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Location; 49 states, no Hawaii (3.2.3)",
@@ -42,7 +42,7 @@
     },
     "county": {
       "description": "County (with 'County'/'Parish' suffix)",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Location; always used together with state (3.4.2)",
@@ -53,7 +53,7 @@
     },
     "date": {
       "description": "Date of the sighting or of filing the report",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "datetime64[ns]",
       "keep": true,
       "reason": "Needed for H2a and H2b",
@@ -86,7 +86,7 @@
     },
     "geohash": {
       "description": "Geohash of the coordinates",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": null,
       "keep": false,
       "reason": "Only another encoding of latitude/longitude (3.3.1)",
@@ -94,7 +94,7 @@
     },
     "title": {
       "description": "Report title from BFRO",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Needed for the is_article flag (3.6.2)",
@@ -104,7 +104,7 @@
     },
     "observed": {
       "description": "Witness account",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Needed for the year_suspect flag (3.2.5)",
@@ -115,7 +115,7 @@
     },
     "location_details": {
       "description": "Free-text description of the place",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Not used in the hypotheses; kept as text",
@@ -226,7 +226,7 @@
     },
     "precip_type": {
       "description": "Precipitation type (rain/snow)",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Kept for EDA (3.2.4)",
@@ -235,7 +235,7 @@
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)",
-        "Not defined by the source when the intensity is 0 (3.2.4, [4])",
+        "NaN when the intensity is 0, i.e. no precipitation - the source doesn't fill the type then (3.2.4, [4])",
         "Usually estimated, not observed, for past dates (3.2.4, [4])"
       ]
     },
@@ -252,7 +252,7 @@
     },
     "summary": {
       "description": "Text summary of the weather",
-      "source_dtype": "object",
+      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Not used in the hypotheses; kept as text",
