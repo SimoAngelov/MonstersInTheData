@@ -24,3 +24,5 @@ The MD5 hashes in the `.dvc` files identify the exact versions used. If `git sta
 |---------|--------|
 | BFRO Bigfoot reports | [TidyTuesday 2022-09-13](https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-09-13) (T. Renner) |
 | Loch Ness Monster reports | [Paxton, Shine & Popov (2025)](https://github.com/Tullimonstrum/NessiestatsforJSDSE), GPL-3 |
+| GBIF – American black bear (*Ursus americanus*), USA | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.a29h4q](https://doi.org/10.15468/dl.a29h4q). Filters: has coordinates, no geospatial issues, country = USA |
+| GBIF – Eurasian otter (*Lutra lutra*), Loch Ness area | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.79twvb](https://doi.org/10.15468/dl.79twvb). Filters: has coordinates, no geospatial issues, 57.0–57.5° N, 4.9–4.1° W |
