@@ -1,0 +1,13 @@
+md5: 4f69a8c7e61130a7d02ee99a4ef357d7
+frozen: true
+deps:
+- checksum: '"2c9220-66170a02439c0"'
+  size: 2920992
+  hash: md5
+  path: 
+    https://api.gbif.org/v1/occurrence/download/request/0023095-261118162104854.zip
+outs:
+- md5: d30b6ed8f3220c825598a3972b3e2349
+  size: 2920992
+  hash: md5
+  path: ursus_americanus_us.zip

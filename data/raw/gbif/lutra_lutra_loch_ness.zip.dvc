@@ -1,0 +1,13 @@
+md5: 8527ce8d70f4e4b75058380114dacae8
+frozen: true
+deps:
+- checksum: '"8a80-66170af45c2c0"'
+  size: 35456
+  hash: md5
+  path: 
+    https://api.gbif.org/v1/occurrence/download/request/0023107-261118162104854.zip
+outs:
+- md5: 4d014994c123e3e646bb9a1072a1715a
+  size: 35456
+  hash: md5
+  path: lutra_lutra_loch_ness.zip
