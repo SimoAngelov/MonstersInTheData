@@ -65,7 +65,7 @@
       ]
     },
     "latitude": {
-      "description": "Latitude, geocoded by Renner [3]",
+      "description": "Latitude, geocoded by Renner [1]",
       "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
@@ -75,7 +75,7 @@
       ]
     },
     "longitude": {
-      "description": "Longitude, geocoded by Renner [3]",
+      "description": "Longitude, geocoded by Renner [1]",
       "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
