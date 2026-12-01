@@ -1,0 +1,475 @@
+{
+  "columns": {
+    "gbifID": {
+      "description": "GBIF record number",
+      "target_dtype": "int64",
+      "keep": true,
+      "reason": "Key - filled and unique (5.2.1)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "datasetKey": {
+      "description": "Dataset that published the record",
+      "target_dtype": "category",
+      "keep": true,
+      "reason": "Needed for the otter_survey flag and to show the sources (5.2.3)",
+      "issues": [
+        "Bear: iNaturalist 89.8%, almost all records after 2010 (5.2.3)",
+        "Otter: each period from different datasets (5.2.3)"
+      ],
+      "source_dtype": "str"
+    },
+    "basisOfRecord": {
+      "description": "Type of record: human observation, preserved specimen, fossil, etc.",
+      "target_dtype": "category",
+      "keep": true,
+      "reason": "Only HUMAN_OBSERVATION is kept - a dataset rule (5.2.2)",
+      "issues": [
+        "Specimens have a different monthly profile and lower precision (5.4, 5.6)"
+      ],
+      "source_dtype": "str"
+    },
+    "occurrenceStatus": {
+      "description": "DETECTED or NOT_DETECTED",
+      "target_dtype": "category",
+      "keep": true,
+      "reason": "NOT_DETECTED records are dropped - a dataset rule (5.2.2)",
+      "issues": [
+        "5 bear and 3 otter absence records (5.2.2)"
+      ],
+      "source_dtype": "str"
+    },
+    "recordedBy": {
+      "description": "Person or group that made the record",
+      "target_dtype": "string",
+      "keep": true,
+      "reason": "Part of the encounter key (5.3)",
+      "issues": [
+        "Otter: top 3 recorders = 36.9% of the records (5.6)"
+      ],
+      "source_dtype": "str"
+    },
+    "decimalLatitude": {
+      "description": "Latitude, degrees",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Needed for H4; part of the encounter key (5.3)",
+      "issues": [
+        "Bear: 739 records on one point, 41.754, -74.153 (5.4)",
+        "Otter: center of a 1 km or 10 km grid square (5.4)"
+      ],
+      "source_dtype": "float64"
+    },
+    "decimalLongitude": {
+      "description": "Longitude, degrees",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Needed for H4; part of the encounter key (5.3)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "coordinateUncertaintyInMeters": {
+      "description": "Radius around the coordinates, meters",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Needed for the H4 threshold (5.4)",
+      "issues": [
+        "Bear: missing for 5980 (5.4)",
+        "Bear: 4058 iNaturalist records at about 28.6 km, mostly Tennessee and North Carolina (5.4)"
+      ],
+      "source_dtype": "float64"
+    },
+    "eventDate": {
+      "description": "Date of the record; for some specimens a range",
+      "target_dtype": "string",
+      "keep": true,
+      "reason": "Part of the encounter key (5.3)",
+      "issues": [
+        "Bear: 726 ranges, all preserved specimens (5.3)"
+      ],
+      "source_dtype": "str"
+    },
+    "year": {
+      "description": "Year, derived by GBIF from eventDate",
+      "target_dtype": "Int64",
+      "keep": true,
+      "reason": "Needed for the H2b period (5.5)",
+      "issues": [
+        "Missing: bear 776, otter 90 (5.3)"
+      ],
+      "source_dtype": "float64"
+    },
+    "month": {
+      "description": "Month, 1-12",
+      "target_dtype": "Int64",
+      "keep": true,
+      "reason": "Needed for H2b",
+      "issues": [
+        "Otter: 82 of the 109 July records from July 1978, the survey (5.5)"
+      ],
+      "source_dtype": "float64"
+    },
+    "day": {
+      "description": "Day of the month",
+      "target_dtype": "Int64",
+      "keep": true,
+      "reason": "Not used in the hypotheses; kept with the date",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "issue": {
+      "description": "GBIF processing notes, separated by ';'",
+      "target_dtype": "string",
+      "keep": true,
+      "reason": "Shows date problems (5.3, 5.6)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "catalogNumber": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "class": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "collectionCode": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "coordinatePrecision": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "countryCode": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "dateIdentified": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "depth": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "depthAccuracy": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "elevation": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "elevationAccuracy": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "establishmentMeans": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "family": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "genus": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "identifiedBy": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "individualCount": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "infraspecificEpithet": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "institutionCode": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "kingdom": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "lastInterpreted": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "license": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "locality": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "mediaType": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "occurrenceID": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "order": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "phylum": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "publishingOrgKey": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "recordNumber": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "rightsHolder": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "scientificName": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "species": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "speciesKey": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "One value in both files (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "stateProvince": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "taxonKey": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "taxonRank": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "typeStatus": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "verbatimScientificName": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "verbatimScientificNameAuthorship": {
+      "description": "GBIF metadata",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Metadata, not used (5.2.1)",
+      "issues": [],
+      "source_dtype": "str"
+    }
+  },
+  "dataset": {
+    "drop_rows": [
+      {
+        "column": "occurrenceStatus",
+        "values": [
+          "NOT_DETECTED"
+        ],
+        "reason": "Absence record, not an encounter (5.2.2)"
+      }
+    ],
+    "keep_basis_of_record": {
+      "values": [
+        "HUMAN_OBSERVATION"
+      ],
+      "reason": "Closest to 'when and where people see the animal'; specimens are a different process (5.2.2, 5.6)"
+    },
+    "key": "gbifID",
+    "encounter_key": {
+      "columns": [
+        "decimalLatitude",
+        "decimalLongitude",
+        "eventDate",
+        "recordedBy"
+      ],
+      "reason": "One record per place + date + recorder, as one report per encounter for Loch Ness (5.3)"
+    },
+    "h2b_years": {
+      "bear": [
+        1990,
+        2019
+      ],
+      "reason": "Years where BFRO and the bear overlap (5.5)"
+    },
+    "max_uncertainty_m": {
+      "value": 10000,
+      "keep_missing": true,
+      "applies_to": "H4",
+      "reason": "Temporary - depends on the spatial unit for H4; the uncertainty must be smaller than the unit (5.4)"
+    },
+    "flags": {
+      "otter_survey": {
+        "rule": "datasetKey starts with '03e65043'",
+        "reason": "Scotland Otter Survey; sets the July peak (5.5)"
+      }
+    },
+    "hypothesis_checks": {
+      "H2b": "Bear: main test in h2b_years. Otter: tested on its own, without otter_survey; check with it (5.5)",
+      "H4": "With and without uncertainty over 10 km - these records are clustered in a few states (5.4)"
+    }
+  }
+}
