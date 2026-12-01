@@ -6,6 +6,7 @@
       "keep": true,
       "reason": "Key - filled and unique (5.2.1)",
       "issues": [],
+      "target_name": "gbif_id",
       "source_dtype": "int64"
     },
     "datasetKey": {
@@ -17,6 +18,7 @@
         "Bear: iNaturalist 89.8%, almost all records after 2010 (5.2.3)",
         "Otter: each period from different datasets (5.2.3)"
       ],
+      "target_name": "dataset_key",
       "source_dtype": "str"
     },
     "basisOfRecord": {
@@ -27,6 +29,7 @@
       "issues": [
         "Specimens have a different monthly profile and lower precision (5.4, 5.6)"
       ],
+      "target_name": "basis_of_record",
       "source_dtype": "str"
     },
     "occurrenceStatus": {
@@ -37,6 +40,7 @@
       "issues": [
         "5 bear and 3 otter absence records (5.2.2)"
       ],
+      "target_name": "occurrence_status",
       "source_dtype": "str"
     },
     "recordedBy": {
@@ -47,6 +51,7 @@
       "issues": [
         "Otter: top 3 recorders = 36.9% of the records (5.6)"
       ],
+      "target_name": "recorded_by",
       "source_dtype": "str"
     },
     "decimalLatitude": {
@@ -58,6 +63,7 @@
         "Bear: 739 records on one point, 41.754, -74.153 (5.4)",
         "Otter: center of a 1 km or 10 km grid square (5.4)"
       ],
+      "target_name": "latitude",
       "source_dtype": "float64"
     },
     "decimalLongitude": {
@@ -66,6 +72,7 @@
       "keep": true,
       "reason": "Needed for H4; part of the encounter key (5.3)",
       "issues": [],
+      "target_name": "longitude",
       "source_dtype": "float64"
     },
     "coordinateUncertaintyInMeters": {
@@ -77,6 +84,7 @@
         "Bear: missing for 5980 (5.4)",
         "Bear: 4058 iNaturalist records at about 28.6 km, mostly Tennessee and North Carolina (5.4)"
       ],
+      "target_name": "coordinate_uncertainty_m",
       "source_dtype": "float64"
     },
     "eventDate": {
@@ -87,6 +95,7 @@
       "issues": [
         "Bear: 726 ranges, all preserved specimens (5.3)"
       ],
+      "target_name": "event_date",
       "source_dtype": "str"
     },
     "year": {

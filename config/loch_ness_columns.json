@@ -9,6 +9,7 @@
         "7 reports share 3 numbers (4.3.2)",
         "7 numbers end in '.1'; read as text so that 3560.1 stays and 3218 doesn't become '3218.0' (4.2.1)"
       ],
+      "target_name": "report_id",
       "source_dtype": "float64"
     },
     "Event.ID": {
@@ -22,6 +23,7 @@
         "30 values with a suffix ('.1' 26, '.2' 2, '.5' 2), meaning not described (4.3.2)",
         "'E4558 couldbe same as E4556' - coder's note, both reports kept (4.3.2)"
       ],
+      "target_name": "event_id",
       "source_dtype": "str"
     },
     "Anonymous.at.point.of.interview": {
@@ -30,6 +32,7 @@
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA",
       "issues": [],
+      "target_name": "anonymous",
       "source_dtype": "str"
     },
     "Location": {
@@ -41,6 +44,7 @@
         "426 'NK' kept as a category, not NaN - mostly second-hand, not missing at random (4.2.3)",
         "Aerial (4) and Webcam (1) not compared in H6 - too few (4.2.3)"
       ],
+      "target_name": "location",
       "source_dtype": "str"
     },
     "Year": {
@@ -51,6 +55,7 @@
       "issues": [
         "Coders' notes inside the values (4.4.3)"
       ],
+      "target_name": "year_text",
       "source_dtype": "str"
     },
     "Year.for.analysis": {
@@ -62,6 +67,7 @@
         "Report 4078: 1911 instead of 1991, fixed by a dataset rule (4.4.3)",
         "106 imprecise years (year_imprecise, 4.4.2)"
       ],
+      "target_name": "year",
       "source_dtype": "int64"
     },
     "EncounterMonthNumeric": {
@@ -73,6 +79,7 @@
         "217 missing (4.3.1)",
         "Summer reflects when people are at the lake (4.6.3)"
       ],
+      "target_name": "month",
       "source_dtype": "float64"
     },
     "TimeSI": {
@@ -84,6 +91,7 @@
         "870 missing (4.3.1)",
         "Rounded to the hour or half hour (4.5.4)"
       ],
+      "target_name": "time_of_day",
       "source_dtype": "float64"
     },
     "Report.Year.for.analysis": {
@@ -95,6 +103,7 @@
         "218 missing (4.3.1)",
         "5 reports dated before the encounter, set to NaN by a dataset rule (4.2.4)"
       ],
+      "target_name": "report_year",
       "source_dtype": "float64"
     },
     "BSSTranslated": {
@@ -106,6 +115,7 @@
         "987 missing (4.3.1)",
         "Interpretation, not a measurement; one value 1.5 (4.6.4)"
       ],
+      "target_name": "beaufort",
       "source_dtype": "float64"
     },
     "AllDistNADpriority": {
@@ -118,6 +128,7 @@
         "Converted from feet/yards/miles and rounded; second-hand rounds more often (4.5.2)",
         "9 values under 1 m (distance_under_1m, 4.5.1)"
       ],
+      "target_name": "distance_m",
       "source_dtype": "float64"
     },
     "Duration": {
@@ -129,6 +140,7 @@
         "937 missing (4.3.1)",
         "Rounded, often to 5 or 10 minutes (4.5.3)"
       ],
+      "target_name": "duration_min",
       "source_dtype": "float64"
     },
     "SeenLengthSI": {
@@ -140,6 +152,7 @@
         "1316 missing (4.3.1)",
         "Largest value 27.4 m (report 3230) drives the trend in [6] (4.5.2)"
       ],
+      "target_name": "seen_length_m",
       "source_dtype": "float64"
     },
     "Handedness": {
@@ -148,6 +161,7 @@
       "keep": true,
       "reason": "Needed for H6 and the first-hand check of H5 (4.6.2)",
       "issues": [],
+      "target_name": "handedness",
       "source_dtype": "str"
     }
   },
