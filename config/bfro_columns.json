@@ -2,26 +2,25 @@
   "columns": {
     "number": {
       "description": "BFRO report id",
-      "source_dtype": "float64",
       "target_dtype": "int64",
       "keep": true,
       "reason": "Unique id; no missing values, all integers (3.2.1, 3.3.2)",
       "issues": [],
-      "target_name": "report_id"
+      "target_name": "report_id",
+      "source_dtype": "float64"
     },
     "classification": {
       "description": "BFRO class A/B/C",
-      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Needed for H6 (A vs B)",
       "issues": [
         "Only 30 class C reports, excluded from comparisons (3.2.3)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "season": {
       "description": "Season given by the witness",
-      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Needed for H6; more reliable than the date (3.2.5)",
@@ -31,30 +30,30 @@
       "fill_from": null,
       "issues": [
         "92 'Unknown', not filled from the date (3.2.5)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "state": {
       "description": "US state",
-      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Location; 49 states, no Hawaii (3.2.3)",
-      "issues": []
+      "issues": [],
+      "source_dtype": "str"
     },
     "county": {
       "description": "County (with 'County'/'Parish' suffix)",
-      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Location; always used together with state (3.4.2)",
       "issues": [
         "184 names appear in more than one state (3.4.2)",
         "Alaska names don't match the Census names (3.4.2)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "date": {
       "description": "Date of the sighting or of filing the report",
-      "source_dtype": "str",
       "target_dtype": "datetime64[ns]",
       "keep": true,
       "reason": "Needed for H2a and H2b",
@@ -63,92 +62,92 @@
         "Sometimes the filing date (year_suspect, 3.2.5)",
         "Day often filled as 1st/15th (day_suspect, 3.2.6)",
         "About 60 extra reports in January (3.2.6)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "latitude": {
       "description": "Latitude, geocoded by Renner [1]",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Location; all inside the USA (3.4.1)",
       "issues": [
         "976 missing, same reports as date (3.3.1)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "longitude": {
       "description": "Longitude, geocoded by Renner [1]",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Location; all inside the USA (3.4.1)",
       "issues": [
         "976 missing, same reports as date (3.3.1)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "geohash": {
       "description": "Geohash of the coordinates",
-      "source_dtype": "str",
       "target_dtype": null,
       "keep": false,
       "reason": "Only another encoding of latitude/longitude (3.3.1)",
-      "issues": []
+      "issues": [],
+      "source_dtype": "str"
     },
     "title": {
       "description": "Report title from BFRO",
-      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Needed for the is_article flag (3.6.2)",
       "issues": [
         "976 missing (3.3.1)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "observed": {
       "description": "Witness account",
-      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Needed for the year_suspect flag (3.2.5)",
       "issues": [
         "38 missing (3.3.1)",
         "One text appears twice (3.3.2)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "location_details": {
       "description": "Free-text description of the place",
-      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Not used in the hypotheses; kept as text",
       "issues": [
         "761 missing (3.3.1)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "temperature_high": {
       "description": "Daytime high temperature, F",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "temperature_mid": {
       "description": "Mean of temperature_high and temperature_low, F",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": false,
       "reason": "Calculated from high and low, no new information (3.5.4)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "temperature_low": {
       "description": "Overnight low temperature, F",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
@@ -156,55 +155,11 @@
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
       ],
-      "note": "Can be above temperature_high (8 reports) - overnight low is after the day (3.5.4)"
+      "note": "Can be above temperature_high (8 reports) - overnight low is after the day (3.5.4)",
+      "source_dtype": "float64"
     },
     "dew_point": {
       "description": "Dew point, F",
-      "source_dtype": "float64",
-      "target_dtype": "float64",
-      "keep": true,
-      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
-      "issues": [
-        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
-        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
-    },
-    "humidity": {
-      "description": "Relative humidity, 0-1",
-      "source_dtype": "float64",
-      "target_dtype": "float64",
-      "keep": true,
-      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
-      "issues": [
-        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
-        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
-    },
-    "cloud_cover": {
-      "description": "Share of the sky covered by clouds, 0-1",
-      "source_dtype": "float64",
-      "target_dtype": "float64",
-      "keep": true,
-      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
-      "issues": [
-        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
-        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
-    },
-    "moon_phase": {
-      "description": "Fraction of the lunar cycle, 0 = new moon, 0.5 = full moon",
-      "source_dtype": "float64",
-      "target_dtype": "float64",
-      "keep": true,
-      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
-      "issues": [
-        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
-        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
-    },
-    "precip_intensity": {
-      "description": "Precipitation intensity, inches of water per hour",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
@@ -212,22 +167,66 @@
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
       ],
-      "note": "Mostly missing for dates before 2000 (3.5.2)"
+      "source_dtype": "float64"
     },
-    "precip_probability": {
-      "description": "Probability of precipitation, 0-1",
-      "source_dtype": "float64",
+    "humidity": {
+      "description": "Relative humidity, 0-1",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
+    },
+    "cloud_cover": {
+      "description": "Share of the sky covered by clouds, 0-1",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
+      "issues": [
+        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
+        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
+      ],
+      "source_dtype": "float64"
+    },
+    "moon_phase": {
+      "description": "Fraction of the lunar cycle, 0 = new moon, 0.5 = full moon",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
+      "issues": [
+        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
+        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
+      ],
+      "source_dtype": "float64"
+    },
+    "precip_intensity": {
+      "description": "Precipitation intensity, inches of water per hour",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
+      "issues": [
+        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
+        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
+      ],
+      "note": "Mostly missing for dates before 2000 (3.5.2)",
+      "source_dtype": "float64"
+    },
+    "precip_probability": {
+      "description": "Probability of precipitation, 0-1",
+      "target_dtype": "float64",
+      "keep": true,
+      "reason": "Not used in the hypotheses; kept for EDA (3.5)",
+      "issues": [
+        "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
+        "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
+      ],
+      "source_dtype": "float64"
     },
     "precip_type": {
       "description": "Precipitation type (rain/snow)",
-      "source_dtype": "str",
       "target_dtype": "category",
       "keep": true,
       "reason": "Kept for EDA (3.2.4)",
@@ -238,73 +237,74 @@
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)",
         "NaN when the intensity is 0, i.e. no precipitation - the source doesn't fill the type then (3.2.4, [4])",
         "Usually estimated, not observed, for past dates (3.2.4, [4])"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "pressure": {
       "description": "Sea-level pressure, millibars (hPa)",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "summary": {
       "description": "Text summary of the weather",
-      "source_dtype": "str",
       "target_dtype": "string",
       "keep": true,
       "reason": "Not used in the hypotheses; kept as text",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "str"
     },
     "uv_index": {
       "description": "UV index",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "visibility": {
       "description": "Visibility, miles, capped at 10 ([4])",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "wind_bearing": {
       "description": "Wind direction, degrees from north",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     },
     "wind_speed": {
       "description": "Wind speed, miles per hour",
-      "source_dtype": "float64",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA (3.5)",
       "issues": [
         "Taken for the day in `date`, so it describes the wrong day for day_suspect/year_suspect reports (3.2.7)",
         "Missing completely for 1625 reports, partially for others; gaps depend on the decade (3.5.1-3.5.2)"
-      ]
+      ],
+      "source_dtype": "float64"
     }
   },
   "dataset": {
