@@ -1,7 +1,7 @@
 {
   "columns": {
     "Report.ID": {
-      "description": "Report number in the authors' catalogue",
+      "description": "Report number in the authors' catalog",
       "target_dtype": "string",
       "keep": true,
       "reason": "Identifies the report; not a key (4.3.2)",
@@ -109,7 +109,7 @@
       "source_dtype": "float64"
     },
     "AllDistNADpriority": {
-      "description": "Closest distance to the 'monster', metres",
+      "description": "Closest distance to the 'monster', meters",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Needed for H6",
@@ -132,7 +132,7 @@
       "source_dtype": "float64"
     },
     "SeenLengthSI": {
-      "description": "Seen length of the 'monster', metres",
+      "description": "Seen length of the 'monster', meters",
       "target_dtype": "float64",
       "keep": true,
       "reason": "Not used in the hypotheses; kept for EDA",
