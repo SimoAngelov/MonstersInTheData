@@ -474,10 +474,14 @@
       "otter_survey": {
         "rule": "datasetKey starts with '03e65043'",
         "reason": "Scotland Otter Survey; sets the July peak (5.5)"
+      },
+      "otter_wdc": {
+        "rule": "recordedBy == 'WDC Shorewatcher'",
+        "reason": "One watching point on the northern edge, at the coast; 15% of the otter encounters, mostly September-November (5.7)"
       }
     },
     "hypothesis_checks": {
-      "H2b": "Bear: main test in h2b_years. Otter: tested on its own, without otter_survey; check with it (5.5)",
+      "H2b": "Bear: main test in h2b_years. Otter: tested on its own, without otter_survey and otter_wdc; check with both (5.5, 5.7)",
       "H4": "With and without uncertainty over 10 km - these records are clustered in a few states (5.4)"
     }
   }
