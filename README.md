@@ -5,10 +5,10 @@ Course project for Data Science 2026, SoftUni.
 See the [project proposal](docs/project_proposal.ipynb).
 
 ## Setup
-The project uses Python 3.12 in a conda environment:
+The project uses Python 3.14 in a conda environment:
 
 ```
-conda create -n monsters python=3.12
+conda create -n monsters python=3.14
 conda activate monsters
 pip install -r requirements.txt
 ```
