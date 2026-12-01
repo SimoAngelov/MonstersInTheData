@@ -1,0 +1,1587 @@
+{
+  "columns": {
+    "SUMLEV": {
+      "description": "Summary level: 040 state, 050 county",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Used only to select the county rows (6.2)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "STATE": {
+      "description": "State FIPS code",
+      "target_dtype": "string",
+      "target_name": "state_fips",
+      "keep": true,
+      "reason": "Part of the FIPS key (6.2)",
+      "issues": [
+        "Read as text to keep the leading zeros (6.2)"
+      ],
+      "source_dtype": "str"
+    },
+    "COUNTY": {
+      "description": "County FIPS code within the state",
+      "target_dtype": "string",
+      "target_name": "county_fips",
+      "keep": true,
+      "reason": "Part of the FIPS key (6.2)",
+      "issues": [
+        "Read as text to keep the leading zeros (6.2)"
+      ],
+      "source_dtype": "str"
+    },
+    "STNAME": {
+      "description": "State name",
+      "target_dtype": "string",
+      "target_name": "state",
+      "keep": true,
+      "reason": "Join key with BFRO state (6.3)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "CTYNAME": {
+      "description": "County name",
+      "target_dtype": "string",
+      "target_name": "county",
+      "keep": true,
+      "reason": "Join key with BFRO county (6.3)",
+      "issues": [
+        "Latin-1 encoding (Doña Ana County) (6.2)",
+        "Not only 'County': Parish, city, Borough, Census Area, Municipality (6.2)"
+      ],
+      "source_dtype": "str"
+    },
+    "ESTIMATESBASE2010": {
+      "description": "Population on April 1, 2010: census count with later corrections, boundaries as of January 1, 2020",
+      "target_dtype": "int64",
+      "target_name": "population_2010",
+      "keep": true,
+      "reason": "Population for H1 and H3 (6.1, 6.2)",
+      "issues": [
+        "One year of population for reports spanning about 70 years; 985 reports are from before 1990 (6.1, 6.3)"
+      ],
+      "source_dtype": "int64"
+    },
+    "CENSUS2010POP": {
+      "description": "2010 census count",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "'X' for Chugach and Copper River (Alaska); ESTIMATESBASE2010 is used instead (6.2)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "BIRTHS2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "BIRTHS2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DEATHS2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DIVISION": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DOMESTICMIG2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATES2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "GQESTIMATESBASE2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "INTERNATIONALMIG2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NATURALINC2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NETMIG2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "NPOPCHG_2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "POPESTIMATE2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RBIRTH2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RBIRTH2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDEATH2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RDOMESTICMIG2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "REGION": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2010": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RESIDUAL2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "RINTERNATIONALMIG2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RINTERNATIONALMIG2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNATURALINC2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2011": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2012": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2013": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2014": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2015": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2016": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2017": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2018": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2019": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "RNETMIG2020": {
+      "description": "Yearly estimates or components of change, 2010-2020",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
+      "issues": [],
+      "source_dtype": "float64"
+    }
+  },
+  "dataset": {
+    "keep_rows": {
+      "column": "SUMLEV",
+      "values": [
+        "050"
+      ],
+      "reason": "County rows only; the state rows are sums (6.2)"
+    },
+    "derived": {
+      "fips": {
+        "rule": "STATE + COUNTY",
+        "target_dtype": "string",
+        "reason": "Key that doesn't depend on the spelling of the name (6.2)"
+      }
+    },
+    "join_with_bfro": {
+      "bfro_key": [
+        "state",
+        "county"
+      ],
+      "census_key": [
+        "STNAME",
+        "CTYNAME"
+      ],
+      "name_normalization": {
+        "rule": "lower case, no accents, letters only",
+        "reason": "Spelling differences: spaces, capital letters, diacritics (6.3)"
+      },
+      "county_renames": [
+        {
+          "state": "Alabama",
+          "bfro": "Etowa County",
+          "census": "Etowah County",
+          "reason": "Spelling mistake (6.3)"
+        },
+        {
+          "state": "Maryland",
+          "bfro": "Fredrick County",
+          "census": "Frederick County",
+          "reason": "Spelling mistake (6.3)"
+        },
+        {
+          "state": "Florida",
+          "bfro": "Dade County",
+          "census": "Miami-Dade County",
+          "reason": "Renamed (6.3)"
+        },
+        {
+          "state": "South Dakota",
+          "bfro": "Shannon County",
+          "census": "Oglala Lakota County",
+          "reason": "Renamed (6.3)"
+        },
+        {
+          "state": "Virginia",
+          "bfro": "Chesapeake City County",
+          "census": "Chesapeake city",
+          "reason": "Independent city written as a county (6.3)"
+        },
+        {
+          "state": "Virginia",
+          "bfro": "Virginia Beach City County",
+          "census": "Virginia Beach city",
+          "reason": "Independent city written as a county (6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Anchorage County",
+          "census": "Anchorage Municipality",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Bethel County",
+          "census": "Bethel Census Area",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Bristol Bay County",
+          "census": "Bristol Bay Borough",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Fairbanks County",
+          "census": "Fairbanks North Star Borough",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Matanuska-Susitna County",
+          "census": "Matanuska-Susitna Borough",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Prince of Wales County",
+          "census": "Prince of Wales-Hyder Census Area",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Southeast Fairbanks County",
+          "census": "Southeast Fairbanks Census Area",
+          "reason": "Written as County; official name differs (3.4.2, 6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Cordova-McCarthy County",
+          "census": "Copper River Census Area",
+          "reason": "Old division; probably Copper River, judging by the coordinates (6.3)"
+        },
+        {
+          "state": "Alaska",
+          "bfro": "Kenai-Cook Inlet County",
+          "census": "Kenai Peninsula Borough",
+          "reason": "Old division; probably Kenai Peninsula, judging by the name (6.3)"
+        }
+      ],
+      "unresolved": [
+        {
+          "state": "Alaska",
+          "bfro": "Valdez-Chitina-Whittier County",
+          "reason": "Old division between Chugach and Copper River, no coordinates; population left empty, report kept (6.3)"
+        }
+      ]
+    }
+  }
+}
