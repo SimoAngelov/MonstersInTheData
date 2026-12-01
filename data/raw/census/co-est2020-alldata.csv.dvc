@@ -1,0 +1,13 @@
+md5: 9cf67c508b87789cfb206de02917a8a3
+frozen: true
+deps:
+- checksum: '123479559641816034215962339877652258933'
+  size: 4012355
+  hash: md5
+  path: 
+    https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv
+outs:
+- md5: 65f430d658319ff891641013138ce1b4
+  size: 4012355
+  hash: md5
+  path: co-est2020-alldata.csv
