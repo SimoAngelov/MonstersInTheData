@@ -4,9 +4,68 @@ from src.paths import RAW, PROCESSED
 from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
 from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_ADDED
 
-IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name"}
+IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name", "strip"}
+
+# keys of a set_values / set_na item that aren't the id column
+SET_RULE_KEYS = {"column", "from", "to", "reason"}
 
 # ---------- common steps ----------
+
+def ids_mask(table: pd.DataFrame, id_column: str, ids, rule_name: str) -> pd.Series:
+    '''
+    find the rows with the given ids and check that every id is there
+
+    Parameters
+    ----------
+    table : DataFrame
+        table with the original column names
+    id_column : string
+        column with the ids, e.g. Report.ID
+    ids : integer or list
+        one id or a list of ids from the config
+    rule_name : string
+        name of the rule, for the error message
+
+    Returns
+    -------
+    Series
+        True for the rows with one of the ids
+
+    Raises
+    ------
+    AssertionError
+        if an id from the config isn't in the table - then the rule would do nothing
+    '''
+    ids = ids if isinstance(ids, list) else [ids]
+
+    # the ids are numbers in the JSON, but the column may be read as text (Report.ID)
+    id_texts = [str(one_id) for one_id in ids]
+    column_texts = table[id_column].astype(str)
+
+    missing = set(id_texts) - set(column_texts)
+    assert not missing, f"{rule_name}: ids {missing} not found in {id_column}"
+
+    return column_texts.isin(id_texts)
+
+
+def id_column_of(item: dict) -> str:
+    '''
+    find the id column of a set_values / set_na item, e.g. {"Report.ID": 4078, "column": ...}
+
+    Parameters
+    ----------
+    item : dict
+        one item of the rule
+
+    Returns
+    -------
+    string
+        the only key that isn't column, from, to or reason
+    '''
+    id_columns = item.keys() - SET_RULE_KEYS
+    assert len(id_columns) == 1, f"Expected one id column in {item}, found {id_columns}"
+    return id_columns.pop()
+
 
 def apply_row_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
     '''
@@ -46,11 +105,70 @@ def apply_row_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> 
             # True where the value is allowed
             is_kept = column_values.isin(rule["values"])
             new_table = new_table[is_kept]
+
+        elif rule_name == "drop_report_ids":
+            is_dropped = ids_mask(new_table, "Report.ID", rule["values"], rule_name)
+            new_table = new_table[~is_dropped]
+
+        elif rule_name in ("set_values", "set_na"):
+            # these change single values, not the number of rows
+            for item in rule:
+                id_column = id_column_of(item)
+                column = item["column"]
+                is_changed = ids_mask(new_table, id_column, item[id_column], rule_name)
+
+                if rule_name == "set_values":
+                    # change only if the value is still the wrong one from the config
+                    is_changed &= new_table[column] == item["from"]
+                    assert is_changed.any(), f"{rule_name}: no row in {column} with {item['from']}"
+                    new_table.loc[is_changed, column] = item["to"]
+                else:
+                    new_table.loc[is_changed, column] = pd.NA
+
+                if is_log:
+                    print(f"{rule_name}: {column} in {is_changed.sum()} rows")
+
         else:
             raise NotImplementedError(f"Row rule '{rule_name}' isn't implemented yet!")
 
-        if is_log:
+        if is_log and rule_name not in ("set_values", "set_na"):
             print(f"{rule_name}: {rows_before} -> {len(new_table)} rows")
+
+    return new_table
+
+
+def apply_column_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
+    '''
+    apply the rules for single columns that change values, not types (strip)
+
+    Parameters
+    ----------
+    table : DataFrame
+        table after apply_row_rules, with the original column names
+    config : dict
+        column decisions for the dataset
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Returns
+    -------
+    DataFrame
+        a new table with the changed values
+    '''
+
+    new_table = table.copy()
+
+    for column, column_rules in config["columns"].items():
+        if not column_rules["keep"]:
+            continue
+
+        if column_rules.get("strip", False):
+            stripped = new_table[column].str.strip()
+            changed = (stripped != new_table[column]).sum()
+            new_table[column] = stripped
+
+            if is_log:
+                print(f"strip {column}: {changed} values")
 
     return new_table
 
@@ -270,7 +388,21 @@ def clean_loch_ness(is_log: bool = False) -> pd.DataFrame:
     DataFrame
         the processed Loch Ness sightings
     '''
-    ...
+    loch_ness_config = load_config("loch_ness")
+
+    # Report.ID as text: 3560.1 stays as it is and 3218 doesn't become "3218.0" (4.2.1)
+    loch_ness = pd.read_csv(RAW / "loch_ness" / "Nessiereducedforeducationpaper.csv",
+                            dtype={"Report.ID": str})
+
+    loch_ness = apply_row_rules(loch_ness, loch_ness_config, is_log)
+    loch_ness = apply_column_rules(loch_ness, loch_ness_config, is_log)
+    loch_ness = add_columns(loch_ness, loch_ness_config, LOCH_NESS_ADDED, is_log)
+    loch_ness = convert_types(loch_ness, loch_ness_config, is_log)
+    loch_ness = select_columns(loch_ness, loch_ness_config, is_log)
+    loch_ness = rename_columns(loch_ness, loch_ness_config, is_log)
+    check_columns(loch_ness, loch_ness_config, is_log)
+
+    return loch_ness
 
 
 def clean_gbif(is_log: bool = False) -> pd.DataFrame:
@@ -311,6 +443,7 @@ def clean_census(is_log: bool = False) -> pd.DataFrame:
                          dtype={"SUMLEV": str, "STATE": str, "COUNTY": str})
 
     census = apply_row_rules(census, census_config, is_log)
+    census = apply_column_rules(census, census_config, is_log)
     census = add_columns(census, census_config, CENSUS_ADDED, is_log)
     census = convert_types(census, census_config, is_log)
     census = select_columns(census, census_config, is_log)
