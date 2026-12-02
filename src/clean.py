@@ -4,7 +4,8 @@ from src.paths import RAW, PROCESSED
 from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
 from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_ADDED
 
-IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name", "strip"}
+IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name", "strip",
+                            "na_values", "fill_from", "fill_value", "fill_when"}
 
 # keys of a set_values / set_na item that aren't the id column
 SET_RULE_KEYS = {"column", "from", "to", "reason"}
@@ -38,14 +39,18 @@ def ids_mask(table: pd.DataFrame, id_column: str, ids, rule_name: str) -> pd.Ser
     '''
     ids = ids if isinstance(ids, list) else [ids]
 
-    # the ids are numbers in the JSON, but the column may be read as text (Report.ID)
-    id_texts = [str(one_id) for one_id in ids]
-    column_texts = table[id_column].astype(str)
+    # numbers are compared as numbers (BFRO number), text as text (Loch Ness Report.ID: 3560.1)
+    if pd.api.types.is_numeric_dtype(table[id_column]):
+        column_values = table[id_column]
+        wanted = ids
+    else:
+        column_values = table[id_column].astype(str)
+        wanted = [str(one_id) for one_id in ids]
 
-    missing = set(id_texts) - set(column_texts)
+    missing = set(wanted) - set(column_values)
     assert not missing, f"{rule_name}: ids {missing} not found in {id_column}"
 
-    return column_texts.isin(id_texts)
+    return column_values.isin(wanted)
 
 
 def id_column_of(item: dict) -> str:
@@ -110,6 +115,10 @@ def apply_row_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> 
             is_dropped = ids_mask(new_table, "Report.ID", rule["values"], rule_name)
             new_table = new_table[~is_dropped]
 
+        elif rule_name == "drop_numbers":
+            is_dropped = ids_mask(new_table, "number", rule["values"], rule_name)
+            new_table = new_table[~is_dropped]
+
         elif rule_name in ("set_values", "set_na"):
             # these change single values, not the number of rows
             for item in rule:
@@ -139,7 +148,7 @@ def apply_row_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> 
 
 def apply_column_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
     '''
-    apply the rules for single columns that change values, not types (strip)
+    apply the rules for single columns that change values, not types (na_values, fill, strip)
 
     Parameters
     ----------
@@ -161,6 +170,24 @@ def apply_column_rules(table: pd.DataFrame, config: dict, is_log: bool = False) 
     for column, column_rules in config["columns"].items():
         if not column_rules["keep"]:
             continue
+
+        # values that mean "missing", e.g. "Unknown" in season
+        if "na_values" in column_rules:
+            is_na = new_table[column].isin(column_rules["na_values"])
+            new_table.loc[is_na, column] = pd.NA
+            if is_log:
+                print(f"na_values {column}: {is_na.sum()} values")
+
+        # fill_from: None means "decided not to fill" (season, 3.2.5)
+        if column_rules.get("fill_from") is not None:
+            raise NotImplementedError(f"fill_from for '{column}' isn't implemented yet!")
+
+        # fill only the missing values, and only where the condition holds
+        if "fill_value" in column_rules:
+            is_filled = new_table[column].isna() & new_table.eval(column_rules["fill_when"])
+            new_table.loc[is_filled, column] = column_rules["fill_value"]
+            if is_log:
+                print(f"fill {column}: {is_filled.sum()} values with '{column_rules['fill_value']}'")
 
         if column_rules.get("strip", False):
             stripped = new_table[column].str.strip()
@@ -253,7 +280,13 @@ def convert_types(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd
 
         if column_rules["keep"] and column_rules["target_dtype"] is not None:
             type_before = new_table[column].dtype
-            new_table[column] = new_table[column].astype(column_rules["target_dtype"])
+            target_dtype = column_rules["target_dtype"]
+
+            # text dates need parsing, astype doesn't always do it
+            if target_dtype.startswith("datetime64"):
+                new_table[column] = pd.to_datetime(new_table[column]).astype(target_dtype)
+            else:
+                new_table[column] = new_table[column].astype(target_dtype)
 
             if is_log:
                 print(f"{column}: {type_before} -> {new_table[column].dtype}")
@@ -371,7 +404,18 @@ def clean_bfro(is_log: bool = False) -> pd.DataFrame:
     DataFrame
         the processed BFRO reports
     '''
-    ...
+    bfro_config = load_config("bfro")
+    bfro = pd.read_csv(RAW / "bfro" / "bigfoot.csv")
+
+    bfro = apply_row_rules(bfro, bfro_config, is_log)
+    bfro = apply_column_rules(bfro, bfro_config, is_log)
+    bfro = add_columns(bfro, bfro_config, BFRO_ADDED, is_log)
+    bfro = convert_types(bfro, bfro_config, is_log)
+    bfro = select_columns(bfro, bfro_config, is_log)
+    bfro = rename_columns(bfro, bfro_config, is_log)
+    check_columns(bfro, bfro_config, is_log)
+
+    return bfro
 
 
 def clean_loch_ness(is_log: bool = False) -> pd.DataFrame:
