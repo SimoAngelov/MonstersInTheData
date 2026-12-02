@@ -7,6 +7,12 @@ from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_AD
 IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name", "strip",
                             "na_values", "fill_from", "fill_value", "fill_when"}
 
+# one GBIF download per species, a tab-separated file inside each zip
+GBIF_FILES = {
+    "bear": "ursus_americanus_us.zip",
+    "otter": "lutra_lutra_loch_ness.zip",
+}
+
 # keys of a set_values / set_na item that aren't the id column
 SET_RULE_KEYS = {"column", "from", "to", "reason"}
 
@@ -118,6 +124,17 @@ def apply_row_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> 
         elif rule_name == "drop_numbers":
             is_dropped = ids_mask(new_table, "number", rule["values"], rule_name)
             new_table = new_table[~is_dropped]
+
+        elif rule_name == "drop_rows":
+            # a list of {column, values}: drop the rows with one of the values, e.g. NOT_DETECTED
+            for item in rule:
+                is_dropped = new_table[item["column"]].isin(item["values"])
+                new_table = new_table[~is_dropped]
+
+        elif rule_name == "keep_basis_of_record":
+            # only the kinds of records we compare with the reports, e.g. HUMAN_OBSERVATION
+            is_kept = new_table["basisOfRecord"].isin(rule["values"])
+            new_table = new_table[is_kept]
 
         elif rule_name in ("set_values", "set_na"):
             # these change single values, not the number of rows
@@ -449,9 +466,9 @@ def clean_loch_ness(is_log: bool = False) -> pd.DataFrame:
     return loch_ness
 
 
-def clean_gbif(is_log: bool = False) -> pd.DataFrame:
+def clean_gbif(is_log: bool = False) -> dict:
     '''
-    clean the GBIF records (read from the zip files; flags otter_survey and otter_wdc)
+    clean the GBIF records of both species with the same rules (5.2-5.7)
 
     Parameters
     ----------
@@ -460,10 +477,30 @@ def clean_gbif(is_log: bool = False) -> pd.DataFrame:
 
     Returns
     -------
-    DataFrame
-        the processed GBIF records
+    dict
+        species name -> processed records, e.g. {"bear": ..., "otter": ...};
+        the otter flags are in both tables, for the bear they are always False
     '''
-    ...
+    gbif_config = load_config("gbif")
+    gbif = {}
+
+    for species, file_name in GBIF_FILES.items():
+        if is_log:
+            print(f"--- {species} ---")
+
+        records = pd.read_csv(RAW / "gbif" / file_name, sep="\t", low_memory=False)
+
+        records = apply_row_rules(records, gbif_config, is_log)
+        records = apply_column_rules(records, gbif_config, is_log)
+        records = add_columns(records, gbif_config, GBIF_ADDED, is_log)
+        records = convert_types(records, gbif_config, is_log)
+        records = select_columns(records, gbif_config, is_log)
+        records = rename_columns(records, gbif_config, is_log)
+        check_columns(records, gbif_config, is_log)
+
+        gbif[species] = records
+
+    return gbif
 
 
 def clean_census(is_log: bool = False) -> pd.DataFrame:
