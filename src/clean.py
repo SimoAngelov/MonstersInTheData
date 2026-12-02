@@ -1,8 +1,9 @@
 import pandas as pd
 
 from src.paths import RAW, PROCESSED
-from src.config import load_config, added_columns
+from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_columns
 
+IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name"}
 
 # ---------- common steps ----------
 
@@ -24,8 +25,53 @@ def apply_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.D
     -------
     DataFrame
         a new table with only the kept columns, converted types and dropped rows
+
+    Raises
+    ------
+    NotImplementedError
+        if a case for applying a rule hasn't been implemented
     '''
-    ...
+
+    new_table = table.copy()
+
+    # 1. row rules (they may use columns we drop later)
+    dataset = config["dataset"]
+    for rule_name, rule in dataset.items():
+        if rule_name not in ROW_RULE_KEYS:
+            continue
+
+        rows_before = len(new_table)
+        if rule_name == "keep_rows":
+            # the column from the rule, e.g. SUMLEV for every row
+            column_values = new_table[rule["column"]]
+            # True where the value is allowed
+            is_kept = column_values.isin(rule["values"])
+            new_table = new_table[is_kept]
+        else:
+            raise NotImplementedError(f"Row rule '{rule_name}' isn't implemented yet!")
+
+        if is_log:
+            print(f"{rule_name}: {rows_before} -> {len(new_table)}")
+
+    # 2. types of the kept columns
+    for column, column_rules in config["columns"].items():
+        not_implemented = (column_rules.keys() & COLUMN_RULE_KEYS) - IMPLEMENTED_COLUMN_RULES
+        if not_implemented:
+            raise NotImplementedError(f"Column rules '{not_implemented}' for '{column}' aren't implemented yet!")
+
+        if column_rules["keep"] and column_rules["target_dtype"] is not None:
+            new_table[column] = new_table[column].astype(column_rules["target_dtype"])
+
+    # 3. kept columns (last: the row rules may need columns we drop)
+    kept = [column for column, column_rules in config["columns"].items() if column_rules["keep"]]
+    if is_log:
+        print(f"columns: {new_table.shape[1]} -> {len(kept)}")
+    new_table = new_table[kept]
+
+    # 4. reindex the rows from 0 and drop the old indexing
+    new_table = new_table.reset_index(drop=True)
+
+    return new_table
 
 
 def add_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
@@ -81,6 +127,7 @@ def rename_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> p
         print(f"columns after {list(new_table.columns)}")
 
     return new_table
+
 
 def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> None:
     '''
