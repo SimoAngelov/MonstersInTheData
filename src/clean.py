@@ -2,41 +2,40 @@ import pandas as pd
 
 from src.paths import RAW, PROCESSED
 from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
+from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_ADDED
 
 IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name"}
 
 # ---------- common steps ----------
 
-def apply_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
+def apply_row_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
     '''
-    apply the column decisions and the dataset rules to a raw table
+    keep or drop rows by the dataset rules (they may use columns we drop later)
 
     Parameters
     ----------
     table : DataFrame
         raw table with the original column names
     config : dict
-        column decisions for the dataset (keep, na_values, fill_from,
-        target_dtype, and dataset rules such as drop_numbers)
+        column decisions for the dataset (dataset rules such as keep_rows, drop_numbers)
     is_log : bool
         print what the step does and how many rows it affects (default False)
 
     Returns
     -------
     DataFrame
-        a new table with only the kept columns, converted types and dropped rows
+        a new table without the dropped rows
 
     Raises
     ------
     NotImplementedError
-        if a case for applying a rule hasn't been implemented
+        if a row rule hasn't been implemented
     '''
 
     new_table = table.copy()
 
-    # 1. row rules (they may use columns we drop later)
-    dataset = config["dataset"]
-    for rule_name, rule in dataset.items():
+    # in the order of the JSON file - the order of the rules may matter
+    for rule_name, rule in config["dataset"].items():
         if rule_name not in ROW_RULE_KEYS:
             continue
 
@@ -51,37 +50,66 @@ def apply_rules(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.D
             raise NotImplementedError(f"Row rule '{rule_name}' isn't implemented yet!")
 
         if is_log:
-            print(f"{rule_name}: {rows_before} -> {len(new_table)}")
-
-    # 2. types of the kept columns
-    for column, column_rules in config["columns"].items():
-        not_implemented = (column_rules.keys() & COLUMN_RULE_KEYS) - IMPLEMENTED_COLUMN_RULES
-        if not_implemented:
-            raise NotImplementedError(f"Column rules '{not_implemented}' for '{column}' aren't implemented yet!")
-
-        if column_rules["keep"] and column_rules["target_dtype"] is not None:
-            new_table[column] = new_table[column].astype(column_rules["target_dtype"])
-
-    # 3. kept columns (last: the row rules may need columns we drop)
-    kept = [column for column, column_rules in config["columns"].items() if column_rules["keep"]]
-    if is_log:
-        print(f"columns: {new_table.shape[1]} -> {len(kept)}")
-    new_table = new_table[kept]
-
-    # 4. reindex the rows from 0 and drop the old indexing
-    new_table = new_table.reset_index(drop=True)
+            print(f"{rule_name}: {rows_before} -> {len(new_table)} rows")
 
     return new_table
 
 
-def add_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
+def add_columns(table: pd.DataFrame, config: dict, functions: dict, is_log: bool = False) -> pd.DataFrame:
     '''
     add the flag and derived columns from the dataset rules
 
     Parameters
     ----------
     table : DataFrame
-        table after apply_rules, still with the original column names
+        table after apply_row_rules, still with the original column names and types
+    config : dict
+        column decisions for the dataset
+    functions : dict
+        column name -> function that computes it from the table, e.g. CENSUS_ADDED
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Returns
+    -------
+    DataFrame
+        a new table with the added columns
+
+    Raises
+    ------
+    AssertionError
+        if a column in the config has no function, or a function has no column in the config
+    '''
+    rules = added_column_rules(config)
+
+    # every added column in the config needs a function, and the other way around
+    assert set(rules) == set(functions), set(rules) ^ set(functions)
+
+    new_table = table.copy()
+    for name, rule in rules.items():
+        new_table[name] = functions[name](new_table)
+
+        # derived columns may have their own type, e.g. fips -> string
+        if "target_dtype" in rule:
+            new_table[name] = new_table[name].astype(rule["target_dtype"])
+
+        if is_log:
+            if rule["kind"] == "flags":
+                print(f"{name}: {new_table[name].sum()} of {len(new_table)} rows")
+            else:
+                print(f"{name}: added")
+
+    return new_table
+
+
+def convert_types(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
+    '''
+    convert the kept columns to their target_dtype
+
+    Parameters
+    ----------
+    table : DataFrame
+        table with the original column names
     config : dict
         column decisions for the dataset
     is_log : bool
@@ -90,9 +118,57 @@ def add_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.D
     Returns
     -------
     DataFrame
-        a new table with the added columns
+        a new table with the converted types
+
+    Raises
+    ------
+    NotImplementedError
+        if a column rule hasn't been implemented
     '''
-    ...
+
+    new_table = table.copy()
+
+    for column, column_rules in config["columns"].items():
+        not_implemented = (column_rules.keys() & COLUMN_RULE_KEYS) - IMPLEMENTED_COLUMN_RULES
+        if not_implemented:
+            raise NotImplementedError(f"Column rules '{not_implemented}' for '{column}' aren't implemented yet!")
+
+        if column_rules["keep"] and column_rules["target_dtype"] is not None:
+            type_before = new_table[column].dtype
+            new_table[column] = new_table[column].astype(column_rules["target_dtype"])
+
+            if is_log:
+                print(f"{column}: {type_before} -> {new_table[column].dtype}")
+
+    return new_table
+
+
+def select_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
+    '''
+    keep only the kept and the added columns, and number the rows from 0
+
+    Parameters
+    ----------
+    table : DataFrame
+        table with the original column names
+    config : dict
+        column decisions for the dataset
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Returns
+    -------
+    DataFrame
+        a new table with only the kept and the added columns
+    '''
+    kept = [column for column, column_rules in config["columns"].items() if column_rules["keep"]]
+    kept += list(added_column_rules(config))
+
+    if is_log:
+        print(f"columns: {table.shape[1]} -> {len(kept)}")
+
+    # reindex the rows from 0 and drop the old indexing
+    return table[kept].reset_index(drop=True)
 
 
 def rename_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
@@ -228,7 +304,20 @@ def clean_census(is_log: bool = False) -> pd.DataFrame:
     DataFrame
         the processed population per county
     '''
-    ...
+    census_config = load_config("census")
+
+    # SUMLEV, STATE and COUNTY as text: "050" for keep_rows and the leading zeros of the FIPS codes (6.2)
+    census = pd.read_csv(RAW / "census" / "co-est2020-alldata.csv", encoding="latin-1",
+                         dtype={"SUMLEV": str, "STATE": str, "COUNTY": str})
+
+    census = apply_row_rules(census, census_config, is_log)
+    census = add_columns(census, census_config, CENSUS_ADDED, is_log)
+    census = convert_types(census, census_config, is_log)
+    census = select_columns(census, census_config, is_log)
+    census = rename_columns(census, census_config, is_log)
+    check_columns(census, census_config, is_log)
+
+    return census
 
 
 # ---------- BFRO and Census ----------
