@@ -67,8 +67,20 @@ def rename_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> p
     DataFrame
         a new table with snake_case names; columns without target_name keep their name
     '''
-    ...
 
+    new_names = {
+        column: column_rules["target_name"]
+        for column, column_rules in config["columns"].items()
+        if column_rules["keep"] and "target_name" in column_rules
+    }
+
+    new_table = table.rename(columns=new_names, errors="raise")
+
+    if is_log:
+        print(f"columns before {list(table.columns)}")
+        print(f"columns after {list(new_table.columns)}")
+
+    return new_table
 
 def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> None:
     '''
