@@ -48,4 +48,5 @@ data/raw/       raw data, tracked with DVC
 docs/           project proposal
 notebooks/      01_data_collection.ipynb – review of the four datasets and the decisions
 src/            reusable code (paths, cleaning)
+test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
 ```
