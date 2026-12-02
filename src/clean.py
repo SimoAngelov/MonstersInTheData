@@ -100,7 +100,18 @@ def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> No
     AssertionError
         if the columns differ from the kept columns plus added_columns(config)
     '''
-    ...
+
+    kept = {
+        column_rules.get("target_name", column)
+        for column, column_rules in config["columns"].items()
+        if column_rules["keep"]
+    }
+    expected = kept | set(added_columns(config))
+
+    assert set(table.columns) == expected, set(table.columns) ^ expected
+
+    if is_log:
+        print(f"columns ok: {len(expected)} ({len(kept)} kept + {len(expected) - len(kept)} added)")
 
 
 # ---------- one function per dataset ----------
