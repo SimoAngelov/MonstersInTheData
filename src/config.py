@@ -56,9 +56,9 @@ def load_config(name: str, is_log: bool = False) -> dict:
     return config
 
 
-def added_columns(config: dict) -> dict:
+def added_column_rules(config: dict) -> dict:
     '''
-    collect the columns we add to a dataset (flags and derived)
+    collect the rules for the columns we add to a dataset (flags and derived)
 
     Parameters
     ----------

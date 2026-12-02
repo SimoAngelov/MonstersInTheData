@@ -1,7 +1,7 @@
 import pandas as pd
 
 from src.paths import RAW, PROCESSED
-from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_columns
+from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
 
 IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name"}
 
@@ -145,7 +145,7 @@ def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> No
     Raises
     ------
     AssertionError
-        if the columns differ from the kept columns plus added_columns(config)
+        if the columns differ from the kept columns plus added_column_rules(config)
     '''
 
     kept = {
@@ -153,7 +153,7 @@ def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> No
         for column, column_rules in config["columns"].items()
         if column_rules["keep"]
     }
-    expected = kept | set(added_columns(config))
+    expected = kept | set(added_column_rules(config))
 
     assert set(table.columns) == expected, set(table.columns) ^ expected
 
