@@ -70,6 +70,22 @@
       "issues": [],
       "source_dtype": "str"
     },
+    "REGION": {
+      "description": "Census region code",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; the state and county are enough (6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
+    "DIVISION": {
+      "description": "Census division code",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used; the state and county are enough (6.2)",
+      "issues": [],
+      "source_dtype": "int64"
+    },
     "BIRTHS2010": {
       "description": "Yearly estimates or components of change, 2010-2020",
       "target_dtype": null,
@@ -239,14 +255,6 @@
       "source_dtype": "int64"
     },
     "DEATHS2020": {
-      "description": "Yearly estimates or components of change, 2010-2020",
-      "target_dtype": null,
-      "keep": false,
-      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
-      "issues": [],
-      "source_dtype": "int64"
-    },
-    "DIVISION": {
       "description": "Yearly estimates or components of change, 2010-2020",
       "target_dtype": null,
       "keep": false,
@@ -1117,14 +1125,6 @@
       "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
       "issues": [],
       "source_dtype": "float64"
-    },
-    "REGION": {
-      "description": "Yearly estimates or components of change, 2010-2020",
-      "target_dtype": null,
-      "keep": false,
-      "reason": "Not used; only the 2010 population is needed (6.1, 6.2)",
-      "issues": [],
-      "source_dtype": "int64"
     },
     "RESIDUAL2010": {
       "description": "Yearly estimates or components of change, 2010-2020",
