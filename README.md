@@ -47,6 +47,7 @@ config/         decisions per column for each dataset (JSON), read by src/clean.
 data/raw/       raw data, tracked with DVC
 docs/           project proposal
 notebooks/      01_data_collection.ipynb – review of the four datasets and the decisions
-src/            reusable code (paths, cleaning)
+                02_data_cleaning.ipynb – the cleaning steps and the rows they affect
+src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py)
 test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
 ```
