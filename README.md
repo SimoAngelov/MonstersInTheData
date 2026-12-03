@@ -33,6 +33,8 @@ The MD5 hashes in the `.dvc` files identify the exact versions used. If `git sta
 
 GBIF keeps the download files until May 29, 2027. After that, `dvc update` no longer works for the two GBIF files, but `dvc pull` still does, and the DOIs below stay valid.
 
+The road and forest files are different - they're added with `dvc add`, so `dvc update` can't download them again. Where they come from and how to make them again is below.
+
 | Dataset | Source |
 |---------|--------|
 | BFRO Bigfoot reports | [TidyTuesday 2022-09-13](https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-09-13) (T. Renner) |
@@ -40,6 +42,39 @@ GBIF keeps the download files until May 29, 2027. After that, `dvc update` no lo
 | GBIF – American black bear (*Ursus americanus*), USA | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.a29h4q](https://doi.org/10.15468/dl.a29h4q). Filters: has coordinates, no geospatial issues, country = USA |
 | GBIF – Eurasian otter (*Lutra lutra*), Loch Ness area | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.79twvb](https://doi.org/10.15468/dl.79twvb). Filters: has coordinates, no geospatial issues, 57.0–57.5° N, 4.9–4.1° W |
 | US Census – county population, April 1, 2010 | U.S. Census Bureau, Vintage 2020 – [CO-EST2020-alldata](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv). Used: `ESTIMATESBASE2010` (2010 census count with later corrections, county boundaries as of January 1, 2020) |
+| Roads – road density by county | U.S. EPA, [Smart Location Database v3](https://catalog.data.gov/dataset/smart-location-database) (Jan 2021). Used: `D3A`, `Ac_Land` |
+| Forest – tree canopy by county, 2020 | Greenfield & Nowak (2023), USDA Forest Service, [doi:10.2737/RDS-2022-0085](https://doi.org/10.2737/RDS-2022-0085). Used: `PCTCAN2020` |
+
+### Roads and forest (H3)
+
+#### Roads - EPA Smart Location Database (v3, Jan 2021)
+
+- **File:** `EPA_SmartLocationDatabase_V3_Jan_2021_Final.csv`, direct link: https://edg.epa.gov/EPADataCommons/public/OA/EPA_SmartLocationDatabase_V3_Jan_2021_Final.csv (downloaded on 2026-12-02)
+- **MD5 of the CSV:** `17ee28cd5ed7793ac9a24564615d76c3`
+- **Documentation:** Chapman, J., Fox, E. H., Bachman, W., Frank, L. D., Thomas, J., & Reyes, A. R. (2021). *Smart Location Database: Technical Documentation and User Guide, Version 3.0.* U.S. EPA. https://www.epa.gov/sites/default/files/2021-06/documents/epa_sld_3.0_technicaldocumentationuserguide_may2021.pdf
+- **In the repo:** `data/raw/roads/sld_roads.csv.gz` (DVC), made with `python -m src.extract_roads <path to the CSV or zip>`
+
+Why this source? The proposal said TIGER/Line or OpenStreetMap. Both give us road lines, so we'd have to cut them by county ourselves. The SLD already has the road network density for every census block group. We only need to add the block groups up by county.
+
+What's in `D3A`? It's the total road density - all road types, from HERE maps (2018) - in miles of road per square mile of land (p. 20). The land is `Ac_Land`, in acres (p. 19). So `sum(D3A × Ac_Land) / sum(Ac_Land)` gives us the miles of road per square mile of the whole county.
+
+Why only 4 columns? The CSV is 192 MB, which is too big for GitHub. We keep `STATEFP`, `COUNTYFP`, `Ac_Land` and `D3A` - that's about 3 MB.
+
+Two things to know. `STATEFP` and `COUNTYFP` come without leading zeros ("8" instead of "08"), so we add them back. `GEOID20` is broken in EPA's own file - it's in scientific notation, like `4.8113E+11` - so we don't use it.
+
+#### Forest - Greenfield & Nowak (2023)
+
+- **Source:** Greenfield, E. J., & Nowak, D. J. (2023). *Percent tree and impervious cover for 2020 and projected in 2070 for three RPA scenarios (average, maximum and minimum) for the 2020 RPA Assessment.* Fort Collins, CO: Forest Service Research Data Archive. https://doi.org/10.2737/RDS-2022-0085
+- **Downloaded from:** the DataLumos mirror - https://www.datalumos.org/datalumos/project/248918/version/V1/view (2026-12-03). The USFS site blocks requests from our network. The zip is the original one - 192,170 bytes, the same size as in the USFS catalog.
+- **MD5:** zip `cdfa4043dc2a0733f6ddbaaff9eb2bb9`, `Average_Scenario.csv` `e27a7f51631ee0a96d8ed06583de7e63`
+- **In the repo:** `data/raw/forest/Average_Scenario.csv` (DVC), copied from `Data/` in the zip. We use `GEOID` and `PCTCAN2020` (percent tree canopy in 2020).
+
+Why this source? The proposal said NLCD. NLCD is a raster map, so we'd have to work out the forest share of every county ourselves. Here it's already done for every county in the lower 48 states. Tree canopy isn't exactly forest, but it's close enough for a county-level comparison.
+
+We tried the USFS FIA county estimates first. About 30% of the counties there had `-1` (missing), including whole states like Georgia and Texas. So we dropped it.
+
+Things to know. `GEOID` comes without leading zeros for 287 counties. The file isn't UTF-8, so we read it as `latin-1`. "Doña Ana" is broken in the file itself, but we join by `GEOID`, so it doesn't matter. There's no data for Alaska and Hawaii. The authors filled missing values from a neighboring county. All three scenario files have the same 2020 values - they only differ for 2070 - so it doesn't matter which one we take.
+
 
 ## Project structure
 ```
@@ -48,6 +83,6 @@ data/raw/       raw data, tracked with DVC
 docs/           project proposal
 notebooks/      01_data_collection.ipynb – review of the four datasets and the decisions
                 02_data_cleaning.ipynb – the cleaning steps and the rows they affect
-src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py)
+src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py), road extract (extract_roads.py)
 test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
 ```
