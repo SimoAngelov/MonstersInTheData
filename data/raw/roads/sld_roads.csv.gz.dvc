@@ -1,0 +1,5 @@
+outs:
+- md5: 869fea8554a1dc52f0c0b37c8ea51b0c
+  size: 2898777
+  hash: md5
+  path: sld_roads.csv.gz
