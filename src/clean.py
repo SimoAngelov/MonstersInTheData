@@ -3,7 +3,7 @@ import unicodedata
 
 from src.paths import RAW, PROCESSED, rel
 from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
-from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_ADDED
+from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_ADDED, ROADS_ADDED, FOREST_ADDED
 
 IMPLEMENTED_COLUMN_RULES = {"keep", "target_dtype", "target_name", "strip",
                             "na_values", "fill_from", "fill_value", "fill_when"}
@@ -391,6 +391,7 @@ def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> No
     ------
     AssertionError
         if the columns differ from the kept columns plus added_column_rules(config)
+        (plus the aggregated columns, for the roads)
     '''
 
     kept = {
@@ -399,6 +400,10 @@ def check_columns(table: pd.DataFrame, config: dict, is_log: bool = False) -> No
         if column_rules["keep"]
     }
     expected = kept | set(added_column_rules(config))
+
+    # the roads have one row per county, with columns computed from all block groups (7.5)
+    aggregated = config["dataset"].get("aggregate", {}).get("columns", {})
+    expected |= set(aggregated)
 
     assert set(table.columns) == expected, set(table.columns) ^ expected
 
@@ -533,6 +538,161 @@ def clean_census(is_log: bool = False) -> pd.DataFrame:
     check_columns(census, census_config, is_log)
 
     return census
+
+
+def aggregate_roads(table: pd.DataFrame, config: dict, is_log: bool = False) -> pd.DataFrame:
+    '''
+    turn the block groups into counties: road density weighted by the land area (7.2)
+
+    Parameters
+    ----------
+    table : DataFrame
+        road block groups after add_columns, with fips and the original column names
+    config : dict
+        column decisions for the roads (dataset -> aggregate)
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Returns
+    -------
+    DataFrame
+        one row per county: fips and the columns in aggregate (road_density)
+
+    Raises
+    ------
+    ValueError
+        if a county has no land, then its road density can't be computed
+    '''
+    aggregate = config["dataset"]["aggregate"]
+    by = aggregate["by"]
+
+    # D3A is miles per square mile of land, so D3A x Ac_Land is proportional to the miles of road
+    block_groups = table.assign(d3a_x_land=table["D3A"] * table["Ac_Land"])
+
+    county_sums = block_groups.groupby(by).agg(d3a_x_land=("d3a_x_land", "sum"),
+                                               land_acres=("Ac_Land", "sum"))
+
+    # all roads of the county / all its land, i.e. sum(D3A * Ac_Land) / sum(Ac_Land)
+    no_land = county_sums["land_acres"] == 0
+    if no_land.any():
+        raise ValueError(f"counties without land: {list(county_sums.index[no_land])}")
+    county_sums["road_density"] = county_sums["d3a_x_land"] / county_sums["land_acres"]
+
+    # only the key and the columns from the config, in the order of the config
+    counties = county_sums.reset_index()[[by] + list(aggregate["columns"])]
+
+    for name, rule in aggregate["columns"].items():
+        counties[name] = counties[name].astype(rule["target_dtype"])
+
+    if is_log:
+        print(f"aggregate by {by}: {len(table)} -> {len(counties)} rows")
+
+    return counties
+
+
+def clean_roads(is_log: bool = False) -> pd.DataFrame:
+    '''
+    clean the road density: block groups -> one row per county (7.2, 7.5)
+
+    Parameters
+    ----------
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Returns
+    -------
+    DataFrame
+        fips and road_density (miles of road per square mile of land) per county
+    '''
+    roads_config = load_config("roads")
+
+    # the codes as text, to keep the leading zeros (7.2)
+    roads = pd.read_csv(RAW / "roads" / "sld_roads.csv.gz", dtype={"STATEFP": str, "COUNTYFP": str})
+
+    roads = apply_row_rules(roads, roads_config, is_log)
+    roads = add_columns(roads, roads_config, ROADS_ADDED, is_log)
+
+    # no kept columns, so no convert_types, select_columns or rename_columns: the result is aggregated
+    roads = aggregate_roads(roads, roads_config, is_log)
+    check_columns(roads, roads_config, is_log)
+
+    return roads
+
+
+def clean_forest(is_log: bool = False) -> pd.DataFrame:
+    '''
+    clean the tree cover per county (latin-1; derived fips) (7.3, 7.5)
+
+    Parameters
+    ----------
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Returns
+    -------
+    DataFrame
+        tree_cover_pct and fips per county, without Alaska and Hawaii
+    '''
+    forest_config = load_config("forest")
+
+    # not UTF-8 (7.3)
+    forest = pd.read_csv(RAW / "forest" / "Average_Scenario.csv", encoding="latin-1")
+
+    forest = apply_row_rules(forest, forest_config, is_log)
+    forest = apply_column_rules(forest, forest_config, is_log)
+    forest = add_columns(forest, forest_config, FOREST_ADDED, is_log)
+    forest = convert_types(forest, forest_config, is_log)
+    forest = select_columns(forest, forest_config, is_log)
+    forest = rename_columns(forest, forest_config, is_log)
+    check_columns(forest, forest_config, is_log)
+
+    return forest
+
+
+def check_census_match(table: pd.DataFrame, census: pd.DataFrame, name: str, is_log: bool = False) -> None:
+    '''
+    check that only the counties in join_with_census -> unmatched don't match Census (7.4)
+
+    Parameters
+    ----------
+    table : DataFrame
+        processed roads or forest, with fips
+    census : DataFrame
+        processed population per county, with fips and state
+    name : string
+        dataset name, "roads" or "forest"
+    is_log : bool
+        print what the step does and how many rows it affects (default False)
+
+    Raises
+    ------
+    ValueError
+        if fips isn't unique, or if the counties that don't match are not the ones in the config
+    '''
+    if not table["fips"].is_unique:
+        raise ValueError(f"{name}: fips isn't unique")
+
+    unmatched = load_config(name)["dataset"]["join_with_census"]["unmatched"]
+
+    # counties only in the table, and Census counties missing from it
+    table_fips = set(table["fips"])
+    census_fips = set(census["fips"])
+    extra = table_fips - census_fips
+    missing = census_fips - table_fips
+
+    # what the config expects: single codes, or whole states
+    expected_extra = {item["fips"] for item in unmatched if "fips" in item}
+    expected_missing = {fips for item in unmatched for fips in item.get("census_fips", [])}
+    is_missing_state = census["state"].isin([state for item in unmatched for state in item.get("states", [])])
+    expected_missing |= set(census.loc[is_missing_state, "fips"])
+
+    if extra != expected_extra or missing != expected_missing:
+        raise ValueError(f"{name}: not in Census {extra} instead of {expected_extra}, "
+                         f"missing {len(missing)} Census counties instead of {len(expected_missing)}")
+
+    if is_log:
+        print(f"{name}: {len(table_fips & census_fips)} of {len(census_fips)} Census counties, "
+              f"not in Census: {sorted(extra)}, missing: {len(missing)}")
 
 
 # ---------- BFRO and Census ----------
@@ -675,7 +835,13 @@ def main(is_log: bool = True) -> None:
     loch_ness = clean_loch_ness(is_log)
     gbif = clean_gbif(is_log)
 
-    tables = {"bfro": bfro, "census": census, "loch_ness": loch_ness}
+    # roads and forests stay separate tables, joined by fips in EDA and in the test of H3 (7.4)
+    roads = clean_roads(is_log)
+    check_census_match(roads, census, "roads", is_log)
+    forest = clean_forest(is_log)
+    check_census_match(forest, census, "forest", is_log)
+
+    tables = {"bfro": bfro, "census": census, "loch_ness": loch_ness, "roads": roads, "forest": forest}
 
     # clean_gbif returns one table per species
     for name, records in gbif.items():

@@ -11,11 +11,12 @@ COLUMN_RULE_KEYS = {"keep", "target_dtype", "target_name",
 ROW_RULE_KEYS = {"keep_rows", "drop_numbers", "drop_report_ids", "drop_rows",
                  "keep_basis_of_record", "set_na", "set_values"}     # apply_rules
 ADDED_COLUMN_KEYS = {"flags", "derived"}                             # add_columns
-JOIN_KEYS = {"join_with_bfro"}                                       # join_bfro_census
+AGGREGATE_KEYS = {"aggregate"}                                       # aggregate_roads
+JOIN_KEYS = {"join_with_bfro", "join_with_census"}                   # join_bfro_census, check_census_match
 INFO_KEYS = {"key", "county_key", "encounter_key"}                   # descriptive, not applied
 ANALYSIS_KEYS = {"hypothesis_checks", "h2b_years", "max_uncertainty_m"}  # for the tests, not cleaning
 
-DATASET_RULE_KEYS = ROW_RULE_KEYS | ADDED_COLUMN_KEYS | JOIN_KEYS | INFO_KEYS | ANALYSIS_KEYS
+DATASET_RULE_KEYS = ROW_RULE_KEYS | ADDED_COLUMN_KEYS | AGGREGATE_KEYS | JOIN_KEYS | INFO_KEYS | ANALYSIS_KEYS
 
 
 def load_config(name: str, is_log: bool = False) -> dict:
@@ -25,7 +26,7 @@ def load_config(name: str, is_log: bool = False) -> dict:
     Parameters
     ----------
     name : string
-        dataset name, e.g. "bfro", "loch_ness", "gbif", "census"
+        dataset name, e.g. "bfro", "loch_ness", "gbif", "census", "roads", "forest"
     is_log : bool
         print the parameters in the check_known_keys calls (default False)
 

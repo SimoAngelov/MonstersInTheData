@@ -116,3 +116,19 @@ CENSUS_ADDED = {
     # state FIPS (2 digits) + county FIPS (3 digits), e.g. "01" + "001" = "01001" (6.2)
     "fips": lambda table: table["STATE"] + table["COUNTY"],
 }
+
+
+# ---------- Roads ----------
+
+ROADS_ADDED = {
+    # read as text, so the codes keep their leading zeros: "01" + "001" = "01001" (7.2)
+    "fips": lambda table: table["STATEFP"] + table["COUNTYFP"],
+}
+
+
+# ---------- Forests ----------
+
+FOREST_ADDED = {
+    # GEOID is read as a number, so 287 codes have 4 digits: 1001 -> "01001" (7.3)
+    "fips": lambda table: table["GEOID"].astype(str).str.zfill(5),
+}
