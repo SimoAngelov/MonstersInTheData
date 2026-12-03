@@ -76,6 +76,36 @@ We tried the USFS FIA county estimates first. About 30% of the counties there ha
 Things to know. `GEOID` comes without leading zeros for 287 counties. The file isn't UTF-8, so we read it as `latin-1`. "Doña Ana" is broken in the file itself, but we join by `GEOID`, so it doesn't matter. There's no data for Alaska and Hawaii. The authors filled missing values from a neighboring county. All three scenario files have the same 2020 values - they only differ for 2070 - so it doesn't matter which one we take.
 
 
+## Cleaning the data
+The cleaning is a DVC stage (`clean` in `dvc.yaml`). It reads the raw data and the decisions in `config/`, and writes one Parquet file per dataset to `data/processed/`. Run it from the root of the repository:
+
+```
+dvc repro
+```
+
+DVC runs the stage again only if something in `src/`, `config/` or `data/raw/` has changed. Otherwise it skips it. `dvc pull` gets `data/processed/` as well, so after a pull there's nothing to run.
+
+The same works without DVC:
+
+```
+python -m src.clean
+```
+
+Why `python -m` and not `python src/clean.py`? The code imports `src.paths` and `src.config`, and Python finds the `src` package only when it starts from the root.
+
+Why Parquet and not CSV? Parquet keeps the types from the cleaning - the dates, the FIPS codes with their leading zeros, and whole numbers with missing values (`Int64`). A CSV would lose all three.
+
+| File | Rows | Columns | What's in it |
+|------|------|---------|--------------|
+| `bfro.parquet` | 5020 | 31 | BFRO reports, with the county FIPS code and population from Census |
+| `census.parquet` | 3143 | 6 | population per county, April 1, 2010 |
+| `loch_ness.parquet` | 1432 | 16 | Loch Ness reports |
+| `gbif_bear.parquet` | 39176 | 15 | black bear records, USA |
+| `gbif_otter.parquet` | 648 | 15 | otter records, Loch Ness area |
+
+What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`.
+
+
 ## Project structure
 ```
 config/         decisions per column for each dataset (JSON), read by src/clean.py
