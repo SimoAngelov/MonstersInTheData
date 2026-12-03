@@ -1,0 +1,107 @@
+{
+  "columns": {
+    "GEOID": {
+      "description": "County FIPS code",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Replaced by fips, with the leading zeros (7.3)",
+      "issues": [
+        "Read as a number: 287 codes have 4 digits (7.3)"
+      ],
+      "source_dtype": "int64"
+    },
+    "COUNTYNAME": {
+      "description": "County name",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Census has the names (7.3)",
+      "issues": [
+        "Doña Ana County is broken in the file itself (7.3)"
+      ],
+      "source_dtype": "str"
+    },
+    "STATENAME": {
+      "description": "State name",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Census has the names (7.3)",
+      "issues": [],
+      "source_dtype": "str"
+    },
+    "PCTCAN2020": {
+      "description": "Tree cover in 2020, percent",
+      "target_dtype": "float64",
+      "target_name": "tree_cover_pct",
+      "keep": true,
+      "reason": "Forest cover for H3 (7.1, 7.3)",
+      "issues": [
+        "Only the 48 contiguous states and DC; no Alaska and Hawaii (7.3, 7.4)",
+        "Missing values filled by the authors from the neighboring counties (7.1)",
+        "2020 is the same in all three scenarios (7.1)"
+      ],
+      "source_dtype": "float64"
+    },
+    "PCTIMP2020": {
+      "description": "Impervious cover in 2020, percent",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not used in the hypotheses (7.3)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "CANDELTA": {
+      "description": "Projection for 2070 or change 2020-2070",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not needed; we use 2020 (7.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "IMPDELTA": {
+      "description": "Projection for 2070 or change 2020-2070",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not needed; we use 2020 (7.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "PCTCAN2070": {
+      "description": "Projection for 2070 or change 2020-2070",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not needed; we use 2020 (7.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    },
+    "PCTIMP2070": {
+      "description": "Projection for 2070 or change 2020-2070",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Not needed; we use 2020 (7.1)",
+      "issues": [],
+      "source_dtype": "float64"
+    }
+  },
+  "dataset": {
+    "derived": {
+      "fips": {
+        "rule": "GEOID.zfill(5)",
+        "target_dtype": "string",
+        "reason": "County key, the same as in Census (7.3)"
+      }
+    },
+    "key": "fips",
+    "join_with_census": {
+      "key": "fips",
+      "unmatched": [
+        {
+          "states": [
+            "Alaska",
+            "Hawaii"
+          ],
+          "reason": "Not in the table: 35 Census counties and the 20 BFRO reports from Alaska have no tree cover (7.4)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "columns": {
+    "STATEFP": {
+      "description": "State FIPS code",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Only for the fips key (7.2)",
+      "issues": [
+        "Read as text to keep the leading zero (7.2)"
+      ],
+      "source_dtype": "str"
+    },
+    "COUNTYFP": {
+      "description": "County FIPS code within the state",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Only for the fips key (7.2)",
+      "issues": [
+        "Read as text to keep the leading zeros (7.2)"
+      ],
+      "source_dtype": "str"
+    },
+    "Ac_Land": {
+      "description": "Land area of the block group, acres",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Weight for D3A in road_density (7.2)",
+      "issues": [
+        "0 for 606 block groups with only water; D3A is 0 there too (7.2)"
+      ],
+      "source_dtype": "float64"
+    },
+    "D3A": {
+      "description": "Road network density, all road types, miles per square mile of land (HERE, 2018)",
+      "target_dtype": null,
+      "keep": false,
+      "reason": "Averaged per county, weighted by Ac_Land, as road_density (7.2)",
+      "issues": [
+        "Per block group; a simple mean per county is higher than the weighted one in 98% of the counties (7.2)",
+        "Roads from 2018, reports from the 1950s to the 2020s (7.1)"
+      ],
+      "source_dtype": "float64"
+    }
+  },
+  "dataset": {
+    "drop_rows": [
+      {
+        "column": "STATEFP",
+        "values": [
+          "60",
+          "66",
+          "69",
+          "72",
+          "78"
+        ],
+        "reason": "Territories; not in Census or BFRO (7.2)"
+      }
+    ],
+    "derived": {
+      "fips": {
+        "rule": "STATEFP + COUNTYFP",
+        "target_dtype": "string",
+        "reason": "County key, the same as in Census; read as numbers, 94 codes would clash (7.2)"
+      }
+    },
+    "aggregate": {
+      "by": "fips",
+      "columns": {
+        "road_density": {
+          "rule": "sum(D3A * Ac_Land) / sum(Ac_Land)",
+          "target_dtype": "float64",
+          "unit": "miles of road per square mile of land",
+          "reason": "All roads of the county divided by all its land (7.2)"
+        }
+      }
+    },
+    "key": "fips",
+    "join_with_census": {
+      "key": "fips",
+      "unmatched": [
+        {
+          "fips": "02261",
+          "county": "Valdez-Cordova, Alaska",
+          "census_fips": [
+            "02063",
+            "02066"
+          ],
+          "reason": "Split in 2019 into Chugach (02063) and Copper River (02066); these two are left without roads (7.4)"
+        }
+      ]
+    }
+  }
+}
