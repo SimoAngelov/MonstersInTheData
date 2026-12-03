@@ -1,4 +1,5 @@
 import pandas as pd
+import unicodedata
 
 from src.paths import RAW, PROCESSED
 from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
@@ -550,12 +551,13 @@ def normalize_county(name: str) -> str:
     string
         the normalized name
     '''
-    ...
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return "".join(ch for ch in name.lower() if ch.isalpha())
 
 
 def join_bfro_census(bfro: pd.DataFrame, census: pd.DataFrame, is_log: bool = False) -> pd.DataFrame:
     '''
-    add the county population to the BFRO reports
+    add the county FIPS code and population to the BFRO reports
 
     Parameters
     ----------
@@ -569,10 +571,90 @@ def join_bfro_census(bfro: pd.DataFrame, census: pd.DataFrame, is_log: bool = Fa
     Returns
     -------
     DataFrame
-        the BFRO reports with population_2010; county_renames are applied,
-        and the unresolved county (Valdez-Chitina-Whittier) is left with NaN
+        the BFRO reports with fips and population_2010 (Int64);
+        county_renames are applied, and the unresolved county
+        (Valdez-Chitina-Whittier) is left with <NA>
+
+    Raises
+    ------
+    ValueError
+        if a pair in county_renames matches no report, if the join
+        changes the number of reports, or if the counties left without
+        population are not the ones in unresolved
     '''
-    ...
+
+    # 0. Retrieve census config data
+    census_config = load_config("census")
+    dataset = census_config["dataset"]
+    join_with_bfro = dataset["join_with_bfro"]
+
+    county_renames = join_with_bfro["county_renames"]
+    unresolved = join_with_bfro["unresolved"]
+
+    # 1. Reports
+    reports = bfro.copy()
+    reports["county_match"] = reports["county"]
+
+    # manual renames from 6.4 (county_renames)
+    renamed_reports = 0
+    for pair in county_renames:
+        is_pair = (reports["state"] == pair["state"]) & (reports["county"] == pair["bfro"])
+        if is_pair.any():
+            reports.loc[is_pair, "county_match"] = pair["census"]
+            renamed_reports += is_pair.sum()
+        else:
+            raise ValueError(f"county_renames: no BFRO reports for {pair['bfro']}, {pair['state']}")
+
+    # key for the join: the county name after the renames, normalized
+    reports["county_key"] = reports["county_match"].map(normalize_county)
+
+
+    # 2. Census side
+    # only the columns we need from Census
+    counties = census[["state", "county", "fips", "population_2010"]].copy()
+
+    # key for the join, the same rules as for the reports
+    counties["county_key"] = counties["county"].map(normalize_county)
+
+    # the BFRO county name stays, drop the census one before the merge
+    counties = counties.drop(columns="county")
+
+    # 3. Join
+    # left: every report stays, even without a county in Census
+    # many_to_one: one county can have many reports, not the other way
+    joined = reports.merge(counties, on=["state", "county_key"], how="left", validate="m:1")
+
+    # 4. Check: same number of reports
+    if len(joined) != len(bfro):
+        raise ValueError(f"join changed the number of reports: {len(joined)} instead of {len(bfro)}")
+
+    # 5. Check: only the unresolved county is left without population
+    is_missing = joined["population_2010"].isna()
+    missing_pairs = set(zip(joined.loc[is_missing, "state"], joined.loc[is_missing, "county"]))
+    expected_pairs = {(item["state"], item["bfro"]) for item in unresolved}
+
+    if missing_pairs != expected_pairs:
+        raise ValueError(f"unresolved counties: {missing_pairs} instead of {expected_pairs}")
+
+    # 6. Log
+    if is_log:
+        all_pairs = set(zip(reports["state"], reports["county"]))
+        joined_pairs = len(all_pairs) - len(missing_pairs)
+        joined_reports = len(joined) - is_missing.sum()
+
+        print(f"renamed: {renamed_reports} reports, {len(county_renames)} pairs")
+        print(f"joined pairs: {joined_pairs} of {len(all_pairs)}")
+        print(f"joined reports: {joined_reports} of {len(joined)}")
+        print(f"unresolved: {missing_pairs}")
+
+    # 7. Clean up
+    # the helper columns are only for the join
+    joined = joined.drop(columns=["county_match", "county_key"])
+
+    # the NaN for Valdez made the population float; Int64 keeps it whole and allows <NA>
+    joined["population_2010"] = joined["population_2010"].astype("Int64")
+
+    return joined
 
 
 if __name__ == "__main__":
