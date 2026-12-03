@@ -1,0 +1,26 @@
+schema: '2.0'
+stages:
+  clean:
+    cmd: python -m src.clean
+    deps:
+    - path: config
+      hash: md5
+      md5: c7386f4000fce42cdb6e79e5327ed5f1.dir
+      size: 88494
+      nfiles: 4
+    - path: data/raw
+      hash: md5
+      md5: b9d15cdc6c0e87c86db24f24d058e30d.dir
+      size: 21417749
+      nfiles: 24
+    - path: src
+      hash: md5
+      md5: a27a8ebbbf097b4351ed755c6ea2e061.dir
+      size: 78025
+      nfiles: 10
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 07105e0d4cb178d2739bb38ea53061bd.dir
+      size: 8371486
+      nfiles: 5

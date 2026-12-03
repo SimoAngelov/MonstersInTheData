@@ -1,0 +1,9 @@
+stages:
+  clean:
+    cmd: python -m src.clean
+    deps:
+    - config
+    - data/raw
+    - src
+    outs:
+    - data/processed

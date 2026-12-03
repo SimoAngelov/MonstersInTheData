@@ -1,7 +1,7 @@
 import pandas as pd
 import unicodedata
 
-from src.paths import RAW, PROCESSED
+from src.paths import RAW, PROCESSED, rel
 from src.config import ROW_RULE_KEYS, COLUMN_RULE_KEYS, load_config, added_column_rules
 from src.added_columns import BFRO_ADDED, LOCH_NESS_ADDED, GBIF_ADDED, CENSUS_ADDED
 
@@ -657,5 +657,35 @@ def join_bfro_census(bfro: pd.DataFrame, census: pd.DataFrame, is_log: bool = Fa
     return joined
 
 
+def main(is_log: bool = True) -> None:
+    '''
+    clean all datasets and write them to data/processed
+
+    Parameters
+    ----------
+    is_log : bool
+        print what each step does and how many rows it affects (default True)
+    '''
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+
+    # Census first: the BFRO join needs it
+    census = clean_census(is_log)
+    bfro = clean_bfro(is_log)
+    bfro = join_bfro_census(bfro, census, is_log)
+    loch_ness = clean_loch_ness(is_log)
+    gbif = clean_gbif(is_log)
+
+    tables = {"bfro": bfro, "census": census, "loch_ness": loch_ness}
+
+    # clean_gbif returns one table per species
+    for name, records in gbif.items():
+        tables[f"gbif_{name}"] = records
+
+    for name, table in tables.items():
+        path = PROCESSED / f"{name}.parquet"
+        table.to_parquet(path, index=False)
+        print(f"{rel(path)}: {table.shape[0]} rows, {table.shape[1]} columns")
+
+
 if __name__ == "__main__":
-    ...  # read raw + config -> write to data/processed
+    main()
