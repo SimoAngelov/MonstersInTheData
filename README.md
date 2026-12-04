@@ -102,6 +102,8 @@ Why Parquet and not CSV? Parquet keeps the types from the cleaning - the dates, 
 | `loch_ness.parquet` | 1432 | 16 | Loch Ness reports |
 | `gbif_bear.parquet` | 39176 | 15 | black bear records, USA |
 | `gbif_otter.parquet` | 648 | 15 | otter records, Loch Ness area |
+| `roads.parquet` | 3142 | 2 | road density per county (miles of road per square mile of land) |
+| `forest.parquet` | 3108 | 2 | tree canopy per county, 2020 (percent) |
 
 What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`.
 
@@ -110,9 +112,12 @@ What each step does and how many rows it changes is in `notebooks/02_data_cleani
 ```
 config/         decisions per column for each dataset (JSON), read by src/clean.py
 data/raw/       raw data, tracked with DVC
+data/processed/ cleaned data (Parquet), the output of the DVC stage
 docs/           project proposal
-notebooks/      01_data_collection.ipynb – review of the four datasets and the decisions
+notebooks/      01_data_collection.ipynb – review of the raw data and the decisions
                 02_data_cleaning.ipynb – the cleaning steps and the rows they affect
+                03_data_exploration.ipynb – exploratory analysis of the processed data
 src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py), road extract (extract_roads.py)
+dvc.yaml        the DVC pipeline (the clean stage)
 test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
 ```
