@@ -78,6 +78,7 @@ def added_column_rules(config: dict) -> dict:
         for name, entry in dataset.get(kind, {}).items()
     }
 
+
 def check_known_keys(keys: set, known: set, where: str, is_log: bool = False) -> None:
     '''
     check that a config uses only keys the code knows

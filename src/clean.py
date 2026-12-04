@@ -19,7 +19,7 @@ SET_RULE_KEYS = {"column", "from", "to", "reason"}
 
 # ---------- common steps ----------
 
-def ids_mask(table: pd.DataFrame, id_column: str, ids, rule_name: str) -> pd.Series:
+def ids_mask(table: pd.DataFrame, id_column: str, ids: int | str | list, rule_name: str) -> pd.Series:
     '''
     find the rows with the given ids and check that every id is there
 
@@ -29,7 +29,7 @@ def ids_mask(table: pd.DataFrame, id_column: str, ids, rule_name: str) -> pd.Ser
         table with the original column names
     id_column : string
         column with the ids, e.g. Report.ID
-    ids : integer or list
+    ids : integer, string or list
         one id or a list of ids from the config
     rule_name : string
         name of the rule, for the error message
@@ -472,7 +472,7 @@ def clean_loch_ness(is_log: bool = False) -> pd.DataFrame:
     return loch_ness
 
 
-def clean_gbif(is_log: bool = False) -> dict:
+def clean_gbif(is_log: bool = False) -> dict[str, pd.DataFrame]:
     '''
     clean the GBIF records of both species with the same rules (5.2-5.7)
 
@@ -522,6 +522,11 @@ def clean_census(is_log: bool = False) -> pd.DataFrame:
     -------
     DataFrame
         the processed population per county
+
+    Raises
+    ------
+    ValueError
+        if fips isn't unique - it's the key for every join with Census
     '''
     census_config = load_config("census")
 
@@ -536,6 +541,10 @@ def clean_census(is_log: bool = False) -> pd.DataFrame:
     census = select_columns(census, census_config, is_log)
     census = rename_columns(census, census_config, is_log)
     check_columns(census, census_config, is_log)
+
+    # fips is the key for the joins with roads and forest (check_census_match)
+    if not census["fips"].is_unique:
+        raise ValueError("census: fips isn't unique")
 
     return census
 
