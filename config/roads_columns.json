@@ -24,7 +24,7 @@
       "description": "Land area of the block group, acres",
       "target_dtype": null,
       "keep": false,
-      "reason": "Weight for D3A in road_density (7.2)",
+      "reason": "Weight for D3A in road_density, and summed per county as land_acres (7.2)",
       "issues": [
         "0 for 606 block groups with only water; D3A is 0 there too (7.2)"
       ],
@@ -71,6 +71,12 @@
           "target_dtype": "float64",
           "unit": "miles of road per square mile of land",
           "reason": "All roads of the county divided by all its land (7.2)"
+        },
+        "land_acres": {
+          "rule": "sum(Ac_Land)",
+          "target_dtype": "float64",
+          "unit": "acres of land",
+          "reason": "Land area, for the population density in H3 (people per square mile of land)"
         }
       }
     },

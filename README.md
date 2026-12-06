@@ -102,7 +102,7 @@ Why Parquet and not CSV? Parquet keeps the types from the cleaning - the dates, 
 | `loch_ness.parquet` | 1432 | 16 | Loch Ness reports |
 | `gbif_bear.parquet` | 39176 | 15 | black bear records, USA |
 | `gbif_otter.parquet` | 648 | 15 | otter records, Loch Ness area |
-| `roads.parquet` | 3142 | 2 | road density per county (miles of road per square mile of land) |
+| `roads.parquet` | 3142 | 3 | road density (miles of road per square mile of land) and land area (acres) per county |
 | `forest.parquet` | 3108 | 2 | tree canopy per county, 2020 (percent) |
 
 What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`.
