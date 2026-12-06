@@ -468,7 +468,7 @@
       "value": 10000,
       "keep_missing": true,
       "applies_to": "H4",
-      "reason": "Temporary - depends on the spatial unit for H4; the uncertainty must be smaller than the unit (5.4)"
+      "reason": "Final (03, 7.4): H4 uses 1-degree cells (about 111 km), and the uncertainty must be smaller than the cell (5.4)"
     },
     "flags": {
       "otter_survey": {
@@ -481,7 +481,7 @@
       }
     },
     "hypothesis_checks": {
-      "H2b": "Bear: main test in h2b_years. Otter: tested on its own, without otter_survey and otter_wdc; check with both (5.5, 5.7)",
+      "H2b": "Bear: main test in h2b_years. Otter: main test with Loch Ness from 1990 (changed in 03, 7.2), without otter_survey and otter_wdc; checks: all years, the otter on its own, with both flags (5.5, 5.7)",
       "H4": "With and without uncertainty over 10 km - these records are clustered in a few states (5.4)"
     }
   }
