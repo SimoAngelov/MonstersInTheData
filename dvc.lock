@@ -13,11 +13,22 @@ stages:
       md5: cbbe2e81015186f0811310e08a6c92ca.dir
       size: 21417803
       nfiles: 24
-    - path: src
+    - path: src/added_columns.py
       hash: md5
-      md5: a542580549d219e8f3cd0c11033dff5b.dir
-      size: 42129
-      nfiles: 5
+      md5: cabc6bc8ffcaaddc7ee8545c3d3f4f5d
+      size: 4164
+    - path: src/clean.py
+      hash: md5
+      md5: ca81d70f3997af063b123dc47e8db31b
+      size: 30547
+    - path: src/config.py
+      hash: md5
+      md5: 33483df85a54992a938443adf239ed14
+      size: 3691
+    - path: src/paths.py
+      hash: md5
+      md5: 3454913c57d4be2b2cfb5e0f41606f76
+      size: 763
     outs:
     - path: data/processed
       hash: md5

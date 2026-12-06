@@ -4,6 +4,9 @@ stages:
     deps:
     - config
     - data/raw
-    - src
+    - src/added_columns.py
+    - src/clean.py
+    - src/config.py
+    - src/paths.py
     outs:
     - data/processed
