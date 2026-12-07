@@ -31,3 +31,5 @@ desktop.ini
 # --- Large or temporary outputs ---
 *.tmp
 *.log
+# CSV copy of data/processed from src/export_csv.py (for machines without pyarrow)
+csv_export/

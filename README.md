@@ -83,7 +83,7 @@ The cleaning is a DVC stage (`clean` in `dvc.yaml`). It reads the raw data and t
 dvc repro
 ```
 
-DVC runs the stage again only if something in `src/`, `config/` or `data/raw/` has changed. Otherwise it skips it. `dvc pull` gets `data/processed/` as well, so after a pull there's nothing to run.
+DVC runs the stage again only if something it depends on has changed: `config/`, `data/raw/`, or one of the four files in `src/` that the cleaning uses (`clean.py`, `config.py`, `added_columns.py`, `paths.py`). Otherwise it skips it. The other files in `src/` are for the analysis, so changing them doesn't rerun the cleaning. `dvc pull` gets `data/processed/` as well, so after a pull there's nothing to run.
 
 The same works without DVC:
 
@@ -105,7 +105,16 @@ Why Parquet and not CSV? Parquet keeps the types from the cleaning - the dates, 
 | `roads.parquet` | 3142 | 3 | road density (miles of road per square mile of land) and land area (acres) per county |
 | `forest.parquet` | 3108 | 2 | tree canopy per county, 2020 (percent) |
 
-What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`.
+What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`. At the end (section 7) all sources go into one common table – one row per report or encounter, with the same columns for every source. It's made by `src/harmonise.py` every time a notebook needs it, so it isn't a separate file.
+
+### Without pyarrow
+Parquet needs `pyarrow`. On a machine without it, the processed tables can be copied as CSV, together with the type of every column:
+
+```
+python -m src.export_csv
+```
+
+This writes the CSV files and `dtypes.json` to `csv_export/` (ignored by Git). `load_csv_export()` in the same file reads them back with the original types. It's only a copy for checking the code – the analysis uses the Parquet files.
 
 
 ## Project structure
@@ -115,9 +124,12 @@ data/raw/       raw data, tracked with DVC
 data/processed/ cleaned data (Parquet), the output of the DVC stage
 docs/           project proposal
 notebooks/      01_data_collection.ipynb – review of the raw data and the decisions
-                02_data_cleaning.ipynb – the cleaning steps and the rows they affect
+                02_data_cleaning.ipynb – the cleaning steps and the rows they affect, and the common table
                 03_data_exploration.ipynb – exploratory analysis of the processed data
-src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py), road extract (extract_roads.py)
+                04_data_analysis.ipynb – the tests of the hypotheses
+src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
+                road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py)
 dvc.yaml        the DVC pipeline (the clean stage)
 test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
+csv_export/     CSV copy of data/processed (not in Git, made by src/export_csv.py)
 ```
