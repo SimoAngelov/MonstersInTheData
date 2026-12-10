@@ -116,6 +116,16 @@ python -m src.export_csv
 
 This writes the CSV files and `dtypes.json` to `csv_export/` (ignored by Git). `load_csv_export()` in the same file reads them back with the original types. It's only a copy for checking the code – the analysis uses the Parquet files.
 
+### Cross-references between the notebooks
+The section numbers in the text of the notebooks ("3.2.7 in `01`", "(2.1)") are links to the sections, and every numbered heading has an anchor (`sec-3-2-7`). They're made by a script, not by hand:
+
+```
+python -m src.crossrefs notebooks/*.ipynb            # add the anchors and the links
+python -m src.crossrefs --check notebooks/*.ipynb    # only check that every link has its anchor
+```
+
+It only changes the Markdown cells and can run again after new text – it doesn't link anything twice. JupyterLab and nbviewer jump to the section; VS Code and GitHub open the right notebook, but at the top. It isn't part of the DVC pipeline.
+
 
 ## Project structure
 ```
@@ -128,7 +138,8 @@ notebooks/      01_data_collection.ipynb – review of the raw data and the deci
                 03_data_exploration.ipynb – exploratory analysis of the processed data
                 04_data_analysis.ipynb – the tests of the hypotheses
 src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
-                road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py)
+                road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py),
+                cross-references between the notebooks (crossrefs.py)
 dvc.yaml        the DVC pipeline (the clean stage)
 test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
 csv_export/     CSV copy of data/processed (not in Git, made by src/export_csv.py)
