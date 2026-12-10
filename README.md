@@ -139,7 +139,7 @@ notebooks/      01_data_collection.ipynb – review of the raw data and the deci
                 04_data_analysis.ipynb – the tests of the hypotheses
 src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
                 road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py),
-                cross-references between the notebooks (crossrefs.py)
+                the statistical tests of 04 (stats.py), cross-references between the notebooks (crossrefs.py)
 dvc.yaml        the DVC pipeline (the clean stage)
 test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
 csv_export/     CSV copy of data/processed (not in Git, made by src/export_csv.py)
