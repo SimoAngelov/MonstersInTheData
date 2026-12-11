@@ -58,7 +58,7 @@ LARGE_NUMBER = re.compile(r"\d{3,}")
 
 # what can stand right before a reference to a section of the same notebook
 LOCAL_MARKER = re.compile(
-    r"(?:\(|see |See |also |in |In |from |to |for |and |, |; |\| |– |sections? |Sections? |"
+    r"(?:\(|see |See |also |in |In |from |to |for |and |, |; |\| |– | - |sections? |Sections? |"
     r"output of |introduction of )$"
 )
 
