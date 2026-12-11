@@ -8,3 +8,5 @@ pillow==13.0.0
 ipykernel==7.4.0
 pyarrow==26.0.1
 folium==1.0.0
+geopandas==1.2.1
+contextily==1.7.1
