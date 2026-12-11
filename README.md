@@ -39,11 +39,11 @@ The road and forest files are different - they're added with `dvc add`, so `dvc 
 |---------|--------|
 | BFRO Bigfoot reports | [TidyTuesday 2022-09-13](https://github.com/rfordatascience/tidytuesday/tree/main/data/2022/2022-09-13) (T. Renner) |
 | Loch Ness Monster reports | [Paxton, Shine & Popov (2025)](https://github.com/Tullimonstrum/NessiestatsforJSDSE), GPL-3 |
-| GBIF – American black bear (*Ursus americanus*), USA | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.a29h4q](https://doi.org/10.15468/dl.a29h4q). Filters: has coordinates, no geospatial issues, country = USA |
-| GBIF – Eurasian otter (*Lutra lutra*), Loch Ness area | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.79twvb](https://doi.org/10.15468/dl.79twvb). Filters: has coordinates, no geospatial issues, 57.0–57.5° N, 4.9–4.1° W |
-| US Census – county population, April 1, 2010 | U.S. Census Bureau, Vintage 2020 – [CO-EST2020-alldata](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv). Used: `ESTIMATESBASE2010` (2010 census count with later corrections, county boundaries as of January 1, 2020) |
-| Roads – road density by county | U.S. EPA, [Smart Location Database v3](https://catalog.data.gov/dataset/smart-location-database) (Jan 2021). Used: `D3A`, `Ac_Land` |
-| Forest – tree canopy by county, 2020 | Greenfield & Nowak (2023), USDA Forest Service, [doi:10.2737/RDS-2022-0085](https://doi.org/10.2737/RDS-2022-0085). Used: `PCTCAN2020` |
+| GBIF - American black bear (*Ursus americanus*), USA | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.a29h4q](https://doi.org/10.15468/dl.a29h4q). Filters: has coordinates, no geospatial issues, country = USA |
+| GBIF - Eurasian otter (*Lutra lutra*), Loch Ness area | GBIF.org (29 November 2026) GBIF Occurrence Download [doi:10.15468/dl.79twvb](https://doi.org/10.15468/dl.79twvb). Filters: has coordinates, no geospatial issues, 57.0-57.5° N, 4.9-4.1° W |
+| US Census - county population, April 1, 2010 | U.S. Census Bureau, Vintage 2020 - [CO-EST2020-alldata](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv). Used: `ESTIMATESBASE2010` (2010 census count with later corrections, county boundaries as of January 1, 2020) |
+| Roads - road density by county | U.S. EPA, [Smart Location Database v3](https://catalog.data.gov/dataset/smart-location-database) (Jan 2021). Used: `D3A`, `Ac_Land` |
+| Forest - tree canopy by county, 2020 | Greenfield & Nowak (2023), USDA Forest Service, [doi:10.2737/RDS-2022-0085](https://doi.org/10.2737/RDS-2022-0085). Used: `PCTCAN2020` |
 
 ### Roads and forest (H3)
 
@@ -105,7 +105,7 @@ Why Parquet and not CSV? Parquet keeps the types from the cleaning - the dates, 
 | `roads.parquet` | 3142 | 3 | road density (miles of road per square mile of land) and land area (acres) per county |
 | `forest.parquet` | 3108 | 2 | tree canopy per county, 2020 (percent) |
 
-What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`. At the end (section 7) all sources go into one common table – one row per report or encounter, with the same columns for every source. It's made by `src/harmonise.py` every time a notebook needs it, so it isn't a separate file.
+What each step does and how many rows it changes is in `notebooks/02_data_cleaning.ipynb`. At the end (section 7) all sources go into one common table - one row per report or encounter, with the same columns for every source. It's made by `src/harmonise.py` every time a notebook needs it, so it isn't a separate file.
 
 ### Without pyarrow
 Parquet needs `pyarrow`. On a machine without it, the processed tables can be copied as CSV, together with the type of every column:
@@ -114,7 +114,7 @@ Parquet needs `pyarrow`. On a machine without it, the processed tables can be co
 python -m src.export_csv
 ```
 
-This writes the CSV files and `dtypes.json` to `csv_export/` (ignored by Git). `load_csv_export()` in the same file reads them back with the original types. It's only a copy for checking the code – the analysis uses the Parquet files.
+This writes the CSV files and `dtypes.json` to `csv_export/` (ignored by Git). `load_csv_export()` in the same file reads them back with the original types. It's only a copy for checking the code - the analysis uses the Parquet files.
 
 ### Cross-references between the notebooks
 The section numbers in the text of the notebooks ("3.2.7 in `01`", "(2.1)") are links to the sections, and every numbered heading has an anchor (`sec-3-2-7`). They're made by a script, not by hand:
@@ -124,7 +124,7 @@ python -m src.crossrefs notebooks/*.ipynb            # add the anchors and the l
 python -m src.crossrefs --check notebooks/*.ipynb    # only check that every link has its anchor
 ```
 
-It only changes the Markdown cells and can run again after new text – it doesn't link anything twice. JupyterLab and nbviewer jump to the section; VS Code and GitHub open the right notebook, but at the top. It isn't part of the DVC pipeline.
+It only changes the Markdown cells and can run again after new text - it doesn't link anything twice. JupyterLab and nbviewer jump to the section; VS Code and GitHub open the right notebook, but at the top. It isn't part of the DVC pipeline.
 
 
 ## Project structure
@@ -133,10 +133,10 @@ config/         decisions per column for each dataset (JSON), read by src/clean.
 data/raw/       raw data, tracked with DVC
 data/processed/ cleaned data (Parquet), the output of the DVC stage
 docs/           project proposal
-notebooks/      01_data_collection.ipynb – review of the raw data and the decisions
-                02_data_cleaning.ipynb – the cleaning steps and the rows they affect, and the common table
-                03_data_exploration.ipynb – exploratory analysis of the processed data
-                04_data_analysis.ipynb – the tests of the hypotheses
+notebooks/      01_data_collection.ipynb - review of the raw data and the decisions
+                02_data_cleaning.ipynb - the cleaning steps and the rows they affect, and the common table
+                03_data_exploration.ipynb - exploratory analysis of the processed data
+                04_data_analysis.ipynb - the tests of the hypotheses
 src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
                 road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py),
                 the statistical tests of 04 (stats.py), cross-references between the notebooks (crossrefs.py)
