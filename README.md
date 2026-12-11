@@ -4,6 +4,33 @@ Studying the patterns behind the sightings, not the monsters themselves.
 Course project for Data Science 2026, SoftUni.
 See the [project proposal](docs/project_proposal.ipynb).
 
+## Contents
+- [Project structure](#project-structure) - where the notebooks, the code and the data are
+- [Setup](#setup) - the Python environment and the packages
+- [Getting the data](#getting-the-data) - `dvc pull`, the data sources and where they come from
+  - [Roads and forest (H3)](#roads-and-forest-h3) - how the two files for H3 were made and why we chose these sources
+- [Cleaning the data](#cleaning-the-data) - `dvc repro` and what's in each processed file
+  - [Without pyarrow](#without-pyarrow) - a CSV copy of the processed data for machines without `pyarrow`
+  - [Cross-references between the notebooks](#cross-references-between-the-notebooks) - the script that turns the section numbers into links
+
+## Project structure
+```
+config/         decisions per column for each dataset (JSON), read by src/clean.py
+data/raw/       raw data, tracked with DVC
+data/processed/ cleaned data (Parquet), the output of the DVC stage
+docs/           project proposal
+notebooks/      01_data_collection.ipynb - review of the raw data and the decisions
+                02_data_cleaning.ipynb - the cleaning steps and the rows they affect, and the common table
+                03_data_exploration.ipynb - exploratory analysis of the processed data
+                04_data_analysis.ipynb - the tests of the hypotheses
+src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
+                road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py),
+                the statistical tests of 04 (stats.py), cross-references between the notebooks (crossrefs.py)
+dvc.yaml        the DVC pipeline (the clean stage)
+test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
+csv_export/     CSV copy of data/processed (not in Git, made by src/export_csv.py)
+```
+
 ## Setup
 The project uses Python 3.14 in a conda environment:
 
@@ -125,22 +152,3 @@ python -m src.crossrefs --check notebooks/*.ipynb    # only check that every lin
 ```
 
 It only changes the Markdown cells and can run again after new text - it doesn't link anything twice. JupyterLab and nbviewer jump to the section; VS Code and GitHub open the right notebook, but at the top. It isn't part of the DVC pipeline.
-
-
-## Project structure
-```
-config/         decisions per column for each dataset (JSON), read by src/clean.py
-data/raw/       raw data, tracked with DVC
-data/processed/ cleaned data (Parquet), the output of the DVC stage
-docs/           project proposal
-notebooks/      01_data_collection.ipynb - review of the raw data and the decisions
-                02_data_cleaning.ipynb - the cleaning steps and the rows they affect, and the common table
-                03_data_exploration.ipynb - exploratory analysis of the processed data
-                04_data_analysis.ipynb - the tests of the hypotheses
-src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
-                road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py),
-                the statistical tests of 04 (stats.py), cross-references between the notebooks (crossrefs.py)
-dvc.yaml        the DVC pipeline (the clean stage)
-test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
-csv_export/     CSV copy of data/processed (not in Git, made by src/export_csv.py)
-```
