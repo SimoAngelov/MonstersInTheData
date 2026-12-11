@@ -14,22 +14,30 @@ See the [project proposal](docs/project_proposal.ipynb).
   - [Cross-references between the notebooks](#cross-references-between-the-notebooks) - the script that turns the section numbers into links
 
 ## Project structure
-```
-config/         decisions per column for each dataset (JSON), read by src/clean.py
-data/raw/       raw data, tracked with DVC
-data/processed/ cleaned data (Parquet), the output of the DVC stage
-docs/           project proposal
-notebooks/      01_data_collection.ipynb - review of the raw data and the decisions
-                02_data_cleaning.ipynb - the cleaning steps and the rows they affect, and the common table
-                03_data_exploration.ipynb - exploratory analysis of the processed data
-                04_data_analysis.ipynb - the tests of the hypotheses
-src/            reusable code: paths, config, cleaning (clean.py), added columns (added_columns.py),
-                road extract (extract_roads.py), common table (harmonise.py), CSV copy (export_csv.py),
-                the statistical tests of 04 (stats.py), cross-references between the notebooks (crossrefs.py)
-dvc.yaml        the DVC pipeline (the clean stage)
-test.py         scratch file for trying out the functions in src/ (not part of the pipeline)
-csv_export/     CSV copy of data/processed (not in Git, made by src/export_csv.py)
-```
+- [`notebooks/`](notebooks) - the analysis, in order. They import code from `src/`
+  - [`01_data_collection.ipynb`](notebooks/01_data_collection.ipynb) - review of the raw data and the decisions
+  - [`02_data_cleaning.ipynb`](notebooks/02_data_cleaning.ipynb) - the cleaning steps, the rows they affect, and the common table
+  - [`03_data_exploration.ipynb`](notebooks/03_data_exploration.ipynb) - exploratory analysis of the processed data
+  - [`04_data_analysis.ipynb`](notebooks/04_data_analysis.ipynb) - the tests of the hypotheses
+- [`src/`](src) - reusable code
+  - [`paths.py`](src/paths.py) - the project paths, relative to the root of the repository
+  - [`config.py`](src/config.py) - reads the decisions in `config/`
+  - [`clean.py`](src/clean.py) - the cleaning (the DVC stage): raw data + `config/` → `data/processed/`
+  - [`added_columns.py`](src/added_columns.py) - the flags and the derived columns we add to each dataset
+  - [`extract_roads.py`](src/extract_roads.py) - takes the 4 columns we need from the EPA road file (one-off, not part of the pipeline)
+  - [`harmonise.py`](src/harmonise.py) - the common table of all sources
+  - [`stats.py`](src/stats.py) - the statistical tests of `04`
+  - [`crossrefs.py`](src/crossrefs.py) - the anchors in the headings and the links between the sections of the notebooks
+  - [`export_csv.py`](src/export_csv.py) - a CSV copy of `data/processed/`
+- [`config/`](config) - the decisions per column for each dataset (JSON), read by `src/clean.py`
+- `data/`
+  - [`raw/`](data/raw) - raw data, one folder per source, tracked with DVC (only the `.dvc` files are in Git)
+  - `processed/` - cleaned data (Parquet), the output of the DVC stage (from `dvc pull` or `dvc repro`)
+- [`docs/project_proposal.ipynb`](docs/project_proposal.ipynb) - the project proposal
+- [`dvc.yaml`](dvc.yaml) - the DVC pipeline (the `clean` stage)
+- [`requirements.txt`](requirements.txt) - the Python packages
+- [`test.py`](test.py) - scratch file for trying out the functions in `src/` (not part of the pipeline)
+- `csv_export/` - CSV copy of `data/processed/` (not in Git, made by `src/export_csv.py`)
 
 ## Setup
 The project uses Python 3.14 in a conda environment:
