@@ -160,3 +160,12 @@ python -m src.crossrefs --check notebooks/*.ipynb    # only check that every lin
 ```
 
 It only changes the Markdown cells and can run again after new text - it doesn't link anything twice. JupyterLab and nbviewer jump to the section; VS Code and GitHub open the right notebook, but at the top. It isn't part of the DVC pipeline.
+
+### Checking the outputs before a commit
+After Restart and Run All on Windows a block of printed text sometimes comes out twice - the same text and the same numbers, in a different cell each run. The code prints it once. Before committing notebooks with new outputs:
+
+```
+python -m src.check_outputs notebooks/*.ipynb
+```
+
+It lists the code cells whose printed text differs from the last commit. After a change in the code a difference is expected; a doubled block means the cell should run again. It isn't part of the DVC pipeline.
