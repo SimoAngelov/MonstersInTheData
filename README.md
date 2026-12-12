@@ -52,6 +52,8 @@ If a `monsters` environment already exists, close VS Code first and remove it wi
 
 The notebooks are in `notebooks/` and import code from `src/`. Run them from the `notebooks/` folder.
 
+The interactive map in section 3 of `03_data_exploration.ipynb` (Folium) isn't saved in the notebook, because it is large and GitHub doesn't show it. To see it, uncomment the last line of its cell and run the notebook locally. The static maps next to it are visible in GitHub.
+
 ## Getting the data
 Raw data are tracked with [DVC](https://dvc.org). The DVC cache is stored in a public repository ([MonstersInTheData-storage](https://github.com/SimoAngelov/MonstersInTheData-storage)), so no account or token is needed:
 
