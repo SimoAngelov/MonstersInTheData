@@ -48,6 +48,8 @@ conda activate monsters
 pip install -r requirements.txt
 ```
 
+If a `monsters` environment already exists, close VS Code first and remove it with `conda env remove -n monsters` - Windows can't delete files that a running kernel holds.
+
 The notebooks are in `notebooks/` and import code from `src/`. Run them from the `notebooks/` folder.
 
 ## Getting the data
