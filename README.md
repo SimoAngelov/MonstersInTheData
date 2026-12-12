@@ -5,6 +5,7 @@ Course project for Data Science 2026, SoftUni.
 See the [project proposal](docs/project_proposal.ipynb).
 
 ## Contents
+- [Main notebook](notebooks/MonstersInTheData.ipynb) - the summary of the project: the question, the answer and the results (start here)
 - [Project structure](#project-structure) - where the notebooks, the code and the data are
 - [Setup](#setup) - the Python environment and the packages
 - [Getting the data](#getting-the-data) - `dvc pull`, the data sources and where they come from
@@ -15,6 +16,7 @@ See the [project proposal](docs/project_proposal.ipynb).
 
 ## Project structure
 - [`notebooks/`](notebooks) - the analysis, in order. They import code from `src/`
+  - [`MonstersInTheData.ipynb`](notebooks/MonstersInTheData.ipynb) - the main notebook: a summary of the whole project (start here)
   - [`01_data_collection.ipynb`](notebooks/01_data_collection.ipynb) - review of the raw data and the decisions
   - [`02_data_cleaning.ipynb`](notebooks/02_data_cleaning.ipynb) - the cleaning steps, the rows they affect, and the common table
   - [`03_data_exploration.ipynb`](notebooks/03_data_exploration.ipynb) - exploratory analysis of the processed data
